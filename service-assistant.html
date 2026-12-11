@@ -115,6 +115,12 @@
         html.theme-bold .text-slate-800{font-family:'Bricolage Grotesque','Inter',sans-serif;font-weight:800}
         html.theme-bold .bg-gradient-to-br.rounded-xl{border:2px solid #0e0e0e;box-shadow:3px 3px 0 #0e0e0e}
         html.theme-dark .bg-teal-50\/50{background:rgba(45,212,191,.08)}
+        html.theme-dark .divide-slate-200>*{border-color:rgba(255,255,255,.1)!important}
+        html.theme-dark .stat-num{font-family:'JetBrains Mono',monospace;font-weight:500;color:#4ade80;letter-spacing:-0.02em}
+        html.theme-bold .stat-num{font-family:'Bricolage Grotesque','Inter',sans-serif;font-weight:800;letter-spacing:-0.03em}
+        html.theme-bold dl.border-y{border-top-width:2px;border-bottom-width:2px;border-color:#0e0e0e}
+        html.theme-bold dl.border-y>*{border-top-width:0!important;border-left-width:0!important;border-color:#0e0e0e!important}html.theme-bold dl.border-y>*+*{border-top-width:2px!important}
+        @media (min-width:640px){html.theme-bold dl.border-y>*+*{border-top-width:0!important;border-left-width:2px!important}}
         html.theme-bold .rounded-xl.overflow-hidden.border-1{border:2px solid #0e0e0e;border-radius:1rem}
     </style>
 </head>
@@ -222,11 +228,31 @@
                             </div>
                             <h2 class="hidden lg:block text-2xl font-bold tracking-tight text-slate-900 mb-4">The Challenge</h2>
                             <p class="mb-4">The client builds the lift trucks that move loads in warehouses, factories and ports, sold under two well-known brands. Its dealer network services a wide range of series and models across the Americas and the rest of the world, and every truck comes with its own service manuals, repair procedures and parts specifications.</p>
+                            <p class="mb-4">That support load was growing faster than the helpdesk could absorb it:</p>
+                            <dl class="my-8 grid divide-y divide-slate-200 border-y border-slate-200 py-2 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:py-6">
+                                <div class="py-5 sm:px-6 sm:py-0 sm:first:pl-0 sm:last:pr-0">
+                                    <dt class="sr-only">Open requests</dt>
+                                    <dd class="stat-num text-3xl font-bold tracking-tight text-slate-900 lg:text-[2rem]">453,958</dd>
+                                    <dd class="mt-2 text-sm leading-relaxed text-slate-600">A growing backlog of service and support requests across the dealer ecosystem</dd>
+                                </div>
+                                <div class="py-5 sm:px-6 sm:py-0 sm:first:pl-0 sm:last:pr-0">
+                                    <dt class="sr-only">Tickets per month</dt>
+                                    <dd class="stat-num text-3xl font-bold tracking-tight text-slate-900 lg:text-[2rem]">~6,000</dd>
+                                    <dd class="mt-2 text-sm leading-relaxed text-slate-600">Support tickets a month, putting continuous pressure on the manufacturer</dd>
+                                </div>
+                                <div class="py-5 sm:px-6 sm:py-0 sm:first:pl-0 sm:last:pr-0">
+                                    <dt class="sr-only">Resolution time</dt>
+                                    <dd class="stat-num text-3xl font-bold tracking-tight text-slate-900 lg:text-[2rem]">48 hours</dd>
+                                    <dd class="mt-2 text-sm leading-relaxed text-slate-600">Typical resolution cycle, cutting into equipment uptime and service efficiency</dd>
+                                </div>
+                            </dl>
+                            <p class="mb-4">The pattern is common across field service. Industry research finds technicians spend around 30% of troubleshooting time searching documentation, a single procedure lookup takes 10–20 minutes, and dealer networks average a first-time fix rate of about 75%.</p>
+                            <p class="mb-4 text-xs text-slate-500">Sources: Service Council / Aberdeen via ServiceMax · Dealer FTFR benchmark · McKinsey via IFMA · Fluid Topics</p>
                             <p class="mb-4">Service Assistant lets a technician describe a fault in plain English, the way they would explain it to a senior colleague. It searches the indexed manuals and past repair tickets, then returns a structured answer with the exact source page attached. The knowledge engineers needed already existed, but it was buried.</p>
 
                             <div class="mt-8 space-y-6">
                                 <div class="pl-5 border-l-4 border-[#fb2c36]">
-                                    <h3 class="text-base font-semibold text-slate-900 mb-1">Too many manuals, too little signal</h3>
+                                    <h3 class="text-base font-semibold text-slate-900 mb-1">Too many manuals, too hard to find the right one</h3>
                                     <p class="text-sm text-slate-600">Each series and model has its own documentation, split further by brand and region. A keyword search returns dozens of near-matches, and the engineer has to decide which one applies.</p>
                                 </div>
                                 <div class="pl-5 border-l-4 border-[#ff6900]">
@@ -259,7 +285,25 @@
                             </div>
                             <h2 class="hidden lg:block text-2xl font-bold tracking-tight text-slate-900 mb-8">The Solution</h2>
                             <div class="mb-8">
-                                <p class="text-slate-600">We built a conversational assistant that answers like an experienced senior technician but shows its sources like a manual. The design rested on four principles.</p>
+                                <p class="text-slate-600">We built a conversational assistant that answers like an experienced senior technician but shows its sources like a manual. Everything an engineer might need now sits behind one search:</p>
+                                <dl class="my-8 grid divide-y divide-slate-200 border-y border-slate-200 py-2 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:py-6">
+                                    <div class="py-5 sm:px-6 sm:py-0 sm:first:pl-0 sm:last:pr-0">
+                                        <dt class="sr-only">Series covered</dt>
+                                        <dd class="stat-num text-3xl font-bold tracking-tight text-slate-900 lg:text-[2rem]">142</dd>
+                                        <dd class="mt-2 text-sm leading-relaxed text-slate-600">Truck series, the client’s complete portfolio</dd>
+                                    </div>
+                                    <div class="py-5 sm:px-6 sm:py-0 sm:first:pl-0 sm:last:pr-0">
+                                        <dt class="sr-only">Knowledge base articles</dt>
+                                        <dd class="stat-num text-3xl font-bold tracking-tight text-slate-900 lg:text-[2rem]">5,693</dd>
+                                        <dd class="mt-2 text-sm leading-relaxed text-slate-600">Trusted knowledge base articles</dd>
+                                    </div>
+                                    <div class="py-5 sm:px-6 sm:py-0 sm:first:pl-0 sm:last:pr-0">
+                                        <dt class="sr-only">Source files</dt>
+                                        <dd class="stat-num text-3xl font-bold tracking-tight text-slate-900 lg:text-[2rem]">14,843</dd>
+                                        <dd class="mt-2 text-sm leading-relaxed text-slate-600">Indexed support source files</dd>
+                                    </div>
+                                </dl>
+                                <p class="text-slate-600">The design rested on four principles.</p>
                                 <div class="mt-8 space-y-6">
                                     <div class="pl-5 border-l-4 border-blue-400">
                                         <h3 class="text-base font-semibold text-slate-900 mb-1">Ask in your own words</h3>
@@ -267,7 +311,7 @@
                                     </div>
                                     <div class="pl-5 border-l-4 border-cyan-400">
                                         <h3 class="text-base font-semibold text-slate-900 mb-1">Every answer has the same shape</h3>
-                                        <p class="text-sm text-slate-600">Safety warnings first, then the verbatim factory procedure, then an expert Tier-3 style analysis, then citations, then matching historical tickets. Engineers learn where to look once and never hunt again.</p>
+                                        <p class="text-sm text-slate-600">Safety warnings first, then the verbatim factory procedure, then an expert Tier-3 style analysis, then citations, then matching historical tickets. Engineers learn where to look once, then find it the same way every time.</p>
                                     </div>
                                     <div class="pl-5 border-l-4 border-emerald-400">
                                         <h3 class="text-base font-semibold text-slate-900 mb-1">Show the source, always</h3>
@@ -275,10 +319,9 @@
                                     </div>
                                     <div class="pl-5 border-l-4 border-green-500">
                                         <h3 class="text-base font-semibold text-slate-900 mb-1">Narrow the search when needed</h3>
-                                        <p class="text-sm text-slate-600">A Knowledge Scope panel lets engineers filter by series, model, brand, region and source, and save combinations as presets. Left alone, Service Assistant searches everything.</p>
+                                        <p class="text-sm text-slate-600">A Knowledge Scope panel lets engineers filter by series, brand, region and source, and save combinations as one-click presets. Left alone, Service Assistant searches everything.</p>
                                     </div>
                                 </div>
-                                <p class="mt-8 text-sm text-slate-600">Behind the scenes, quality checks validate procedures against the source manual and flag answers that are not grounded in an indexed document, before anything reaches the engineer.</p>
                             </div>
                         </section>
 
@@ -339,7 +382,7 @@
                                 <div class="bg-white p-6 rounded-lg border border-slate-200 group">
                                     <div class="mb-6">
                                         <h3 class="text-xl font-bold text-slate-900 mb-2">Knowledge Scope filters</h3>
-                                        <p class="text-sm text-slate-600 max-w-3xl leading-relaxed mb-2">Series, model, brand, region and source filters, with saveable presets.</p>
+                                        <p class="text-sm text-slate-600 max-w-3xl leading-relaxed mb-2">Series, brand, region and source filters, with one-click saved presets.</p>
                                         <p class="text-sm text-slate-600 max-w-3xl leading-relaxed">With so many truck series and models, searches often returned results for the wrong machine. Filters narrow the search to the exact truck, brand or region. Saved presets mean engineers set this up once and reuse it.</p>
                                     </div>
                                     <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50"><img loading="lazy" src="assets/img/knowledge-scope.png" alt="Knowledge Scope filters" class="w-full h-full object-cover"></div>
@@ -370,16 +413,34 @@
                                 <h2 class="text-sm font-bold uppercase tracking-widest text-slate-900">Outcome</h2>
                             </div>
                             <h2 class="hidden lg:block text-2xl font-bold tracking-tight text-slate-900 mb-4">Outcome</h2>
-                            <p class="mb-8">Service Assistant turned a search through binders and helpdesk queues into a single conversation with a cited answer. Engineers now get the right procedure for the right truck in seconds, and can check the manual page before they act.</p>
+                            <p class="mb-4">Service Assistant turned a search through binders and helpdesk queues into a single conversation with a cited answer. Engineers now get the right procedure for the right truck, and can check the manual page before they act.</p>
+                            <dl class="my-8 grid divide-y divide-slate-200 border-y border-slate-200 py-2 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:py-6">
+                                <div class="py-5 sm:px-6 sm:py-0 sm:first:pl-0 sm:last:pr-0">
+                                    <dt class="sr-only">Time to answer</dt>
+                                    <dd class="stat-num text-3xl font-bold tracking-tight text-slate-900 lg:text-[2rem]">30–60 sec</dd>
+                                    <dd class="mt-2 text-sm leading-relaxed text-slate-600">Time to a trusted, cited answer for a technician</dd>
+                                </div>
+                                <div class="py-5 sm:px-6 sm:py-0 sm:first:pl-0 sm:last:pr-0">
+                                    <dt class="sr-only">Resolution time</dt>
+                                    <dd class="stat-num text-3xl font-bold tracking-tight text-slate-900 lg:text-[2rem]">Minutes</dd>
+                                    <dd class="mt-2 text-sm leading-relaxed text-slate-600">Issue resolution, down from the 48-hour cycle</dd>
+                                </div>
+                                <div class="py-5 sm:px-6 sm:py-0 sm:first:pl-0 sm:last:pr-0">
+                                    <dt class="sr-only">Cited answers</dt>
+                                    <dd class="stat-num text-3xl font-bold tracking-tight text-slate-900 lg:text-[2rem]">100%</dd>
+                                    <dd class="mt-2 text-sm leading-relaxed text-slate-600">Answers cite the exact manual page they came from</dd>
+                                </div>
+                            </dl>
+                            <p class="mb-8">It meets the client’s core goal of reducing reliance on manufacturer support: dealers and service vendors find answers faster and resolve more issues on their own.</p>
 
                             <div class="space-y-6 mb-12">
                                 <div class="pl-5 border-l-4 border-blue-400">
                                     <h3 class="text-base font-semibold text-slate-900 mb-1">Faster diagnosis</h3>
-                                    <p class="text-sm text-slate-600">Answers that used to take paging through manuals or waiting on a callback now arrive in seconds, inside the same chat where the engineer can refine the question.</p>
+                                    <p class="text-sm text-slate-600">No more paging through manuals or waiting on a callback. The answer arrives in the same chat, where the engineer can refine the question.</p>
                                 </div>
                                 <div class="pl-5 border-l-4 border-cyan-400">
                                     <h3 class="text-base font-semibold text-slate-900 mb-1">Answers engineers can trust</h3>
-                                    <p class="text-sm text-slate-600">Every response cites its source page and scope, and procedures are checked against the manual before display, so the AI supports judgement instead of replacing it.</p>
+                                    <p class="text-sm text-slate-600">Every response cites its source page and scope, so the AI supports judgement instead of replacing it.</p>
                                 </div>
                                 <div class="pl-5 border-l-4 border-emerald-400">
                                     <h3 class="text-base font-semibold text-slate-900 mb-1">Safety built into the flow</h3>
@@ -390,53 +451,42 @@
                                     <p class="text-sm text-slate-600">PDRO ticket summaries give newer technicians access to how experienced colleagues solved the same fault.</p>
                                 </div>
                                 <div class="pl-5 border-l-4 border-green-600">
-                                    <h3 class="text-base font-semibold text-slate-900 mb-1">Zero-install adoption</h3>
-                                    <p class="text-sm text-slate-600">A browser link, no app and no separate login, so dealers across both regions could start using it on day one.</p>
+                                    <h3 class="text-base font-semibold text-slate-900 mb-1">Nothing to install</h3>
+                                    <p class="text-sm text-slate-600">It runs in the browser on phone, tablet or desktop, so engineers can use it wherever they are working.</p>
                                 </div>
                             </div>
 
-                            <h3 class="text-xl font-bold text-slate-900 mb-2">Impact metrics</h3>
-                            <p class="text-sm text-slate-600 mb-6">The service assistant improves procedure lookup speed, reduces time spent searching documentation, increases first-time fix rates, lowers Tier-3 escalations and ensures every answer includes a verifiable manual citation.</p>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Measured results</h3>
+                            <p class="text-sm text-slate-600 mb-6">Results recorded on the project, before and after Service Assistant.</p>
 
                             <div class="bg-white rounded-lg border border-slate-200 overflow-x-auto">
                                 <table class="w-full min-w-[560px] text-left text-sm">
                                     <thead>
                                         <tr class="border-b border-slate-200 text-xs font-bold uppercase tracking-widest text-slate-500">
-                                            <th class="p-4">Metric</th>
-                                            <th class="p-4">Industry baseline</th>
-                                            <th class="p-4">With Service Assistant</th>
+                                            <th class="p-4">Outcome</th>
+                                            <th class="p-4">Before</th>
+                                            <th class="p-4">After</th>
                                         </tr>
                                     </thead>
                                     <tbody class="divide-y divide-slate-200 align-top">
                                         <tr>
-                                            <td class="p-4 font-medium text-slate-900">Time to find the right procedure</td>
-                                            <td class="p-4">10–20 min per lookup</td>
-                                            <td class="p-4 font-bold text-green-600">Under 2 min, including source check</td>
+                                            <td class="p-4 font-medium text-slate-900">Ticket load</td>
+                                            <td class="p-4"><strong class="font-semibold text-slate-900">~6,000</strong> new service tickets a month raised to the manufacturer</td>
+                                            <td class="p-4">Dealers and vendors self-serve fixes across <strong class="font-semibold text-green-600">14,843</strong> indexed source files instead of raising a ticket</td>
                                         </tr>
                                         <tr>
-                                            <td class="p-4 font-medium text-slate-900">Share of troubleshooting time spent searching docs</td>
-                                            <td class="p-4">~30%</td>
-                                            <td class="p-4 font-bold text-green-600">~15%</td>
+                                            <td class="p-4 font-medium text-slate-900">Answer trust</td>
+                                            <td class="p-4">No traceability; plausible but wrong answers possible</td>
+                                            <td class="p-4">Inline citations on every answer, and out-of-scope questions declined instead of guessed</td>
                                         </tr>
                                         <tr>
-                                            <td class="p-4 font-medium text-slate-900">First-time fix rate</td>
-                                            <td class="p-4">~75% dealer-network average</td>
-                                            <td class="p-4 font-bold text-green-600">82–85%</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="p-4 font-medium text-slate-900">Escalations to helpdesk / Tier-3</td>
-                                            <td class="p-4">Current volume</td>
-                                            <td class="p-4 font-bold text-green-600">20–30% fewer</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="p-4 font-medium text-slate-900">Answers with a verifiable manual citation</td>
-                                            <td class="p-4">Engineer cross-checks manually</td>
-                                            <td class="p-4 font-bold text-green-600">100%, by design</td>
+                                            <td class="p-4 font-medium text-slate-900">Search scoping</td>
+                                            <td class="p-4">Slow to narrow across <strong class="font-semibold text-slate-900">142</strong> series</td>
+                                            <td class="p-4"><strong class="font-semibold text-green-600">4</strong> filter dimensions, <strong class="font-semibold text-green-600">1-click</strong> saved presets per user, and searchable chat history</td>
                                         </tr>
                                     </tbody>
                                 </table>
                             </div>
-                            <p class="mt-4 text-xs text-slate-500">Sources: Service Council / Aberdeen via ServiceMax · Dealer FTFR benchmark · McKinsey via IFMA · Fluid Topics · Lookup time, AI vs manual · Brynjolfsson, Li &amp; Raymond, Generative AI at Work (NBER)</p>
                         </section>
 
                     </div>
