@@ -156,6 +156,9 @@
         html.theme-bold .text-slate-800{font-family:'Bricolage Grotesque','Inter',sans-serif;font-weight:800}
         html.theme-bold .bg-gradient-to-br.rounded-xl{border:2px solid #0e0e0e;box-shadow:3px 3px 0 #0e0e0e}
         html.theme-dark .bg-teal-50\/50{background:rgba(45,212,191,.08)}
+        html.theme-bold #more-work-track a{border:2px solid #0e0e0e;box-shadow:4px 4px 0 #0e0e0e;border-radius:1.25rem}
+        html.theme-bold #more-work-track a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #0e0e0e}
+        html.theme-bold .more-prev,html.theme-bold .more-next{border:2px solid #0e0e0e;box-shadow:3px 3px 0 #0e0e0e;border-radius:9999px}
         html.theme-dark .divide-slate-200>*{border-color:rgba(255,255,255,.1)!important}
         html.theme-dark .stat-num{font-family:'JetBrains Mono',monospace;font-weight:500;color:#4ade80;letter-spacing:-0.02em}
         html.theme-bold .stat-num{font-family:'Bricolage Grotesque','Inter',sans-serif;font-weight:800;letter-spacing:-0.03em}
@@ -672,92 +675,63 @@
 
 
                 <!-- See More of my work -->
-                <section class="mt-24 pt-12 border-t border-slate-200">
-                    <div class="flex flex-col lg:flex-row gap-6 items-start">
-
-                        <!-- Left Column -->
-                        <div class="lg:w-auto lg:shrink-0 lg:pr-8 pt-4">
-                            <h3 class="text-[28px] font-bold text-slate-900 leading-[36px] mb-2">See more</h3>
-                            <p class="text-[18px] text-slate-500 leading-[28px] mb-6">of my work</p>
-                            <i data-lucide="arrow-right" class="h-6 w-6 text-slate-900 rotate-90 lg:rotate-0"></i>
+                <section class="mt-24 pt-12 border-t border-slate-200" aria-labelledby="more-work-title">
+                    <div class="mb-6 flex items-end justify-between gap-4">
+                        <div>
+                            <h3 id="more-work-title" class="text-[28px] font-bold text-slate-900 leading-[36px]">See more</h3>
+                            <p class="text-[18px] text-slate-500 leading-[28px]">of my work</p>
                         </div>
-
-                        <!-- Right Column (Cards) -->
-                        <div class="flex-1 grid gap-6 md:grid-cols-2 w-full">
-
-                            <!-- Card 1 -->
-                            <a href="hotel-check-in-app.html"
-                                class="group relative block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all h-full p-5">
-                                <div class="flex flex-col gap-4 h-full">
-                                    <div
-                                        class="self-start inline-block px-2 py-0.5 rounded-full bg-slate-100 text-green-600 text-[10px] font-bold uppercase tracking-wider">
-                                        Hospitality • CRM • SaaS
-                                    </div>
-
-                                    <div class="flex gap-4">
-                                        <div class="w-[140px] h-fit shrink-0 bg-slate-200 rounded-lg overflow-hidden">
-                                            <img src="assets/img/hotel1.jpg" alt="Hotel App"
-                                                class="w-full h-full object-cover">
-                                        </div>
-
-                                        <div class="flex flex-col justify-between py-1 min-w-0">
-                                            <div>
-                                                <h4 class="font-bold text-slate-900 text-[16px] leading-tight mb-2">
-                                                    Hotel Check-in</h4>
-                                                <p class="text-[12px] text-slate-500 leading-relaxed line-clamp-3">
-                                                    Streamlining the guest arrival experience with a contactless web
-                                                    app.</p>
-                                            </div>
-                                            <div
-                                                class="mt-2 text-[14px] font-semibold text-green-600 flex items-center gap-1 group-hover:gap-2 transition-all">
-                                                View project <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-
-                            <!-- Card 2 -->
-                            <a href="crm-application.html"
-                                class="group relative block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all h-full p-5">
-                                <div class="flex flex-col gap-4 h-full">
-                                    <div
-                                        class="self-start inline-block px-2 py-0.5 rounded-full bg-slate-100 text-green-600 text-[10px] font-bold uppercase tracking-wider">
-                                        CRM • MS 365
-                                    </div>
-
-                                    <div class="flex gap-4">
-                                        <div class="w-[140px] h-fit shrink-0 bg-slate-200 rounded-lg overflow-hidden">
-                                            <img src="assets/img/crm-thumb.png" alt="Generative AI Suite"
-                                                class="w-full h-full object-cover">
-                                        </div>
-
-                                        <div class="flex flex-col justify-between py-1 min-w-0">
-                                            <div>
-                                                <h4 class="font-bold text-slate-900 text-[16px] leading-tight mb-2">CRM
-                                                    Application</h4>
-                                                <p class="text-[12px] text-slate-500 leading-relaxed line-clamp-3">
-                                                    Designed a lightweight CRM layered on Microsoft 365 to streamline
-                                                    hospitality operations without relying on the core system. Optimized
-                                                    for small devices, it empowers waitstaff to access and update guest
-                                                    information in real time while serving, improving speed, autonomy,
-                                                    and on-floor efficiency.</p>
-                                            </div>
-                                            <div
-                                                class="mt-2 text-[14px] font-semibold text-green-600 flex items-center gap-1 group-hover:gap-2 transition-all">
-                                                View project <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
-                                            </div>
-                                            <!-- <div
-                                                class="mt-2 text-[14px] font-semibold text-gray-500 flex items-center gap-1 group-hover:gap-2 transition-all">
-                                                Coming Soon <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
-                                            </div> -->
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-
+                        <div class="flex gap-2">
+                            <button type="button" class="more-prev inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-900 shadow-sm transition hover:border-slate-400 disabled:pointer-events-none disabled:opacity-40" aria-label="Previous projects" aria-controls="more-work-track"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+                            <button type="button" class="more-next inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-900 shadow-sm transition hover:border-slate-400 disabled:pointer-events-none disabled:opacity-40" aria-label="Next projects" aria-controls="more-work-track"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
                         </div>
                     </div>
+                    <ul id="more-work-track" class="-mx-1 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-1 pb-4 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Other projects">
+                        <li class="w-[85%] shrink-0 snap-start sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
+                            <a href="service-assistant.html" class="group flex h-full flex-col rounded-xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
+                                <div class="aspect-[16/10] overflow-hidden rounded-lg bg-slate-200">
+                                    <img src="assets/img/service-assitant-thumb.png" alt="" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+                                </div>
+                                <p class="mt-4 text-[11px] font-bold uppercase tracking-wider text-green-600">AI • Field service • Conversational</p>
+                                <h4 class="mt-1.5 text-[16px] font-bold leading-snug text-slate-900">Service Assistant: An AI Tool for Lift-Truck Field Engineers</h4>
+                                <p class="mt-2 text-[13px] leading-relaxed text-slate-500 line-clamp-2">An AI tool that gives service engineers cited answers from thousands of pages of manuals in seconds.</p>
+                                <span class="mt-auto flex items-center gap-1 pt-4 text-[14px] font-semibold text-green-600">View project <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                            </a>
+                        </li>
+                        <li class="w-[85%] shrink-0 snap-start sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
+                            <a href="ai-assisted-document-verification.html" class="group flex h-full flex-col rounded-xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
+                                <div class="aspect-[16/10] overflow-hidden rounded-lg bg-slate-200">
+                                    <img src="assets/img/doc-verification.png" alt="" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+                                </div>
+                                <p class="mt-4 text-[11px] font-bold uppercase tracking-wider text-green-600">AI • EdTech • Validation</p>
+                                <h4 class="mt-1.5 text-[16px] font-bold leading-snug text-slate-900">AI-assisted Document Verification</h4>
+                                <p class="mt-2 text-[13px] leading-relaxed text-slate-500 line-clamp-2">A human-in-the-loop experience: AI handles the repetitive comparison work, while people keep control of the final decision.</p>
+                                <span class="mt-auto flex items-center gap-1 pt-4 text-[14px] font-semibold text-green-600">View project <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                            </a>
+                        </li>
+                        <li class="w-[85%] shrink-0 snap-start sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
+                            <a href="hotel-check-in-app.html" class="group flex h-full flex-col rounded-xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
+                                <div class="aspect-[16/10] overflow-hidden rounded-lg bg-slate-200">
+                                    <img src="assets/img/hotel1.jpg" alt="" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+                                </div>
+                                <p class="mt-4 text-[11px] font-bold uppercase tracking-wider text-green-600">Hospitality • CRM • SaaS</p>
+                                <h4 class="mt-1.5 text-[16px] font-bold leading-snug text-slate-900">Hotel Check-in App: New Feature Integration</h4>
+                                <p class="mt-2 text-[13px] leading-relaxed text-slate-500 line-clamp-2">Streamlining guest check-in and membership enrollment to cut wait times and improve operational efficiency.</p>
+                                <span class="mt-auto flex items-center gap-1 pt-4 text-[14px] font-semibold text-green-600">View project <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                            </a>
+                        </li>
+                        <li class="w-[85%] shrink-0 snap-start sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
+                            <a href="crm-application.html" class="group flex h-full flex-col rounded-xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
+                                <div class="aspect-[16/10] overflow-hidden rounded-lg bg-slate-200">
+                                    <img src="assets/img/crm-thumb.png" alt="" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+                                </div>
+                                <p class="mt-4 text-[11px] font-bold uppercase tracking-wider text-green-600">CRM • MS 365 • FinTech</p>
+                                <h4 class="mt-1.5 text-[16px] font-bold leading-snug text-slate-900">CRM for a Hospitality Management Company</h4>
+                                <p class="mt-2 text-[13px] leading-relaxed text-slate-500 line-clamp-2">A lightweight CRM layered on Microsoft 365, optimized for small devices so waitstaff can update guest information in real time.</p>
+                                <span class="mt-auto flex items-center gap-1 pt-4 text-[14px] font-semibold text-green-600">View project <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                            </a>
+                        </li>
+                    </ul>
                 </section>
 
                 <footer
@@ -900,6 +874,24 @@
             });
         })();
     </script>
+<script>
+/* "See more" carousel: arrow buttons scroll one card at a time */
+(function(){
+  var track=document.getElementById('more-work-track');
+  if(!track)return;
+  var prev=document.querySelector('.more-prev'),next=document.querySelector('.more-next');
+  function step(){var li=track.querySelector('li');return li?li.getBoundingClientRect().width+24:track.clientWidth}
+  function update(){
+    var max=track.scrollWidth-track.clientWidth-8;
+    prev.disabled=track.scrollLeft<=8; next.disabled=track.scrollLeft>=max;
+  }
+  prev.addEventListener('click',function(){track.scrollBy({left:-step(),behavior:'smooth'})});
+  next.addEventListener('click',function(){track.scrollBy({left:step(),behavior:'smooth'})});
+  track.addEventListener('scroll',function(){requestAnimationFrame(update)},{passive:true});
+  window.addEventListener('resize',update);
+  update();
+})();
+</script>
 </body>
 
 </html>
