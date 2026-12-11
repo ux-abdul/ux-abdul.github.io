@@ -120,7 +120,8 @@
         html.theme-bold .stat-num{font-family:'Bricolage Grotesque','Inter',sans-serif;font-weight:800;letter-spacing:-0.03em}
         html.theme-bold dl.border-y{border-top-width:2px;border-bottom-width:2px;border-color:#0e0e0e}
         html.theme-bold dl.border-y>*{border-top-width:0!important;border-left-width:0!important;border-color:#0e0e0e!important}html.theme-bold dl.border-y>*+*{border-top-width:2px!important}
-        @media (min-width:640px){html.theme-bold dl.border-y>*+*{border-top-width:0!important;border-left-width:2px!important}}
+        @media (min-width:640px){html.theme-bold dl.border-y[class*="sm:grid-cols"]>*+*{border-top-width:0!important;border-left-width:2px!important}}
+        @media (min-width:1024px){html.theme-bold dl.border-y[class*="lg:grid-cols"]>*+*{border-top-width:0!important;border-left-width:2px!important}}
         html.theme-bold .rounded-xl.overflow-hidden.border-1{border:2px solid #0e0e0e;border-radius:1rem}
     </style>
 </head>
@@ -408,7 +409,7 @@
                         </section>
 
                         <!-- Outcome -->
-                        <section id="outcome" class="reveal scroll-mt-24 lg:min-h-[60vh]">
+                        <section id="outcome" class="reveal scroll-mt-24">
                             <div class="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-slate-50/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only">
                                 <h2 class="text-sm font-bold uppercase tracking-widest text-slate-900">Outcome</h2>
                             </div>

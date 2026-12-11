@@ -160,7 +160,8 @@
         html.theme-bold .stat-num{font-family:'Bricolage Grotesque','Inter',sans-serif;font-weight:800;letter-spacing:-0.03em}
         html.theme-bold dl.border-y{border-top-width:2px;border-bottom-width:2px;border-color:#0e0e0e}
         html.theme-bold dl.border-y>*{border-top-width:0!important;border-left-width:0!important;border-color:#0e0e0e!important}html.theme-bold dl.border-y>*+*{border-top-width:2px!important}
-        @media (min-width:640px){html.theme-bold dl.border-y>*+*{border-top-width:0!important;border-left-width:2px!important}}
+        @media (min-width:640px){html.theme-bold dl.border-y[class*="sm:grid-cols"]>*+*{border-top-width:0!important;border-left-width:2px!important}}
+        @media (min-width:1024px){html.theme-bold dl.border-y[class*="lg:grid-cols"]>*+*{border-top-width:0!important;border-left-width:2px!important}}
         html.theme-bold .rounded-xl.overflow-hidden.border-1{border:2px solid #0e0e0e;border-radius:1rem}
     </style>
 </head>
@@ -573,15 +574,67 @@
                             </ul>
                         </section> -->
 
-                        <section id="outcome" class="reveal scroll-mt-24 lg:min-h-[60vh]">
+                        <section id="outcome" class="reveal scroll-mt-24">
                             <div
                                 class="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-slate-50/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only">
                                 <h2 class="text-sm font-bold uppercase tracking-widest text-slate-900">Outcome</h2>
                             </div>
                             <h2 class="hidden lg:block text-2xl font-bold tracking-tight text-slate-900 mb-4">Outcome
                             </h2>
-                            <p class="mb-8">Reduced manual verification effort by 60% by combining OCR and LLM-powered document matching with human-in-the-loop validation..</p>
-                       
+                            <p class="mb-4">Verification went from checking everything to checking what matters. The AI now does the repetitive comparison work, and reviewers spend their time on the cases that need judgement.</p>
+                            <dl class="my-8 grid divide-y divide-slate-200 border-y border-slate-200 py-2 sm:grid-cols-2 sm:divide-x sm:divide-y-0 sm:py-6">
+                                <div class="py-5 sm:px-6 sm:py-0 sm:first:pl-0 sm:last:pr-0">
+                                    <dt class="sr-only">Manual effort</dt>
+                                    <dd class="stat-num text-3xl font-bold tracking-tight text-slate-900 lg:text-[2rem]">60%</dd>
+                                    <dd class="mt-2 text-sm leading-relaxed text-slate-600">Less manual verification effort for reviewers</dd>
+                                </div>
+                                <div class="py-5 sm:px-6 sm:py-0 sm:first:pl-0 sm:last:pr-0">
+                                    <dt class="sr-only">Final decisions</dt>
+                                    <dd class="stat-num text-3xl font-bold tracking-tight text-slate-900 lg:text-[2rem]">100%</dd>
+                                    <dd class="mt-2 text-sm leading-relaxed text-slate-600">Final decisions made by a person, never by the AI alone</dd>
+                                </div>
+                            </dl>
+
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">What changed for reviewers</h3>
+                            <p class="text-sm text-slate-600 mb-6">The same verification job, before and after the new workflow.</p>
+                            <div class="bg-white rounded-lg border border-slate-200 overflow-x-auto">
+                                <table class="w-full min-w-[560px] text-left text-sm">
+                                    <thead>
+                                        <tr class="border-b border-slate-200 text-xs font-bold uppercase tracking-widest text-slate-500">
+                                            <th class="p-4">Task</th>
+                                            <th class="p-4">Before</th>
+                                            <th class="p-4">After</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200 align-top">
+                                        <tr>
+                                            <td class="p-4 font-medium text-slate-900">Where reviewers start</td>
+                                            <td class="p-4">Every field of every application, compared by hand against every document</td>
+                                            <td class="p-4">Applications that match are marked AI-verified, so reviewers start with the flagged ones</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-4 font-medium text-slate-900">Spotting problems</td>
+                                            <td class="p-4">Relied on someone noticing a missing or mismatched detail</td>
+                                            <td class="p-4">Missing documents, missing fields and mismatches are flagged automatically</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-4 font-medium text-slate-900">Reviewing a case</td>
+                                            <td class="p-4">Form and documents compared field by field, by hand</td>
+                                            <td class="p-4">A side-by-side view puts the application data next to the original document</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-4 font-medium text-slate-900">Final decision</td>
+                                            <td class="p-4">Made by staff after a full manual check</td>
+                                            <td class="p-4">Still made by a person. An application fails only when the AI and the reviewer both find a problem</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-4 font-medium text-slate-900">Starting a run</td>
+                                            <td class="p-4">Manual, application by application</td>
+                                            <td class="p-4">Verification runs on a schedule, or on demand when needed</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </section>
 
                     </div>

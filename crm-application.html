@@ -160,7 +160,8 @@
         html.theme-bold .stat-num{font-family:'Bricolage Grotesque','Inter',sans-serif;font-weight:800;letter-spacing:-0.03em}
         html.theme-bold dl.border-y{border-top-width:2px;border-bottom-width:2px;border-color:#0e0e0e}
         html.theme-bold dl.border-y>*{border-top-width:0!important;border-left-width:0!important;border-color:#0e0e0e!important}html.theme-bold dl.border-y>*+*{border-top-width:2px!important}
-        @media (min-width:640px){html.theme-bold dl.border-y>*+*{border-top-width:0!important;border-left-width:2px!important}}
+        @media (min-width:640px){html.theme-bold dl.border-y[class*="sm:grid-cols"]>*+*{border-top-width:0!important;border-left-width:2px!important}}
+        @media (min-width:1024px){html.theme-bold dl.border-y[class*="lg:grid-cols"]>*+*{border-top-width:0!important;border-left-width:2px!important}}
         html.theme-bold .rounded-xl.overflow-hidden.border-1{border:2px solid #0e0e0e;border-radius:1rem}
     </style>
 </head>
@@ -781,30 +782,24 @@
                             </h2>
                             <p class="mb-8">The redesign transformed complex, dependency-heavy workflows into a more streamlined and self-sufficient experience. By simplifying reconciliation, payment and gaming workflows, the solution reduced processing time, increased operational independence and enabled users to complete critical tasks faster.</p>
 
-                            <div
-                                class="grid grid-cols-1 bg-white md:grid-cols-4 gap-8 p-8 border border-slate-200 rounded-lg">
-                                <div class="flex flex-col gap-2">
-                                    <i class="fa-regular fa-clock w-5 h-5 text-slate-900 text-xl"></i>
-                                    <span class="text-4xl font-bold text-green-600 tracking-tight">50%</span>
-                                    <span class="text-sm text-slate-500 leading-snug">Faster transaction reconciliation</span>
+                            <dl class="my-8 grid divide-y divide-slate-200 border-y border-slate-200 py-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0 lg:py-6">
+                                <div class="py-5 lg:px-6 lg:py-0 lg:first:pl-0 lg:last:pr-0">
+                                    <dd class="stat-num text-3xl font-bold tracking-tight text-slate-900 lg:text-[2rem]">50%</dd>
+                                    <dd class="mt-2 text-sm leading-relaxed text-slate-600">Faster transaction reconciliation</dd>
                                 </div>
-                                <div class="flex flex-col gap-2">
-                                    <i class="fa-solid fa-hand-holding-dollar w-5 h-5 text-slate-900 text-xl"></i>
-                                    <span class="text-4xl font-bold text-green-600 tracking-tight"><10 Min</span>
-                                    <span class="text-sm text-slate-500 leading-snug">Gaming payout processing</span>
+                                <div class="py-5 lg:px-6 lg:py-0 lg:first:pl-0 lg:last:pr-0">
+                                    <dd class="stat-num text-3xl font-bold tracking-tight text-slate-900 lg:text-[2rem]">&lt;10 min</dd>
+                                    <dd class="mt-2 text-sm leading-relaxed text-slate-600">Gaming payout processing</dd>
                                 </div>
-                                <div class="flex flex-col gap-2">
-                                    <i class="fa-regular fa-face-kiss-wink-heart w-5 h-5 text-slate-900 text-xl"></i>
-                                    <span class="text-4xl font-bold text-green-600 tracking-tight">100%</span>
-                                    <span class="text-sm text-slate-500 leading-snug">SME satisfaction</span>
+                                <div class="py-5 lg:px-6 lg:py-0 lg:first:pl-0 lg:last:pr-0">
+                                    <dd class="stat-num text-3xl font-bold tracking-tight text-slate-900 lg:text-[2rem]">100%</dd>
+                                    <dd class="mt-2 text-sm leading-relaxed text-slate-600">SME satisfaction</dd>
                                 </div>
-                                <div class="flex flex-col gap-2">
-                                    <i class="fa-solid fa-computer w-5 h-5 text-slate-900 text-xl"></i>
-                                    <span class="text-4xl font-bold text-green-600 tracking-tight">0</span>
-                                    <span class="text-sm text-slate-500 leading-snug">Dependency for key tasks</span>
+                                <div class="py-5 lg:px-6 lg:py-0 lg:first:pl-0 lg:last:pr-0">
+                                    <dd class="stat-num text-3xl font-bold tracking-tight text-slate-900 lg:text-[2rem]">0</dd>
+                                    <dd class="mt-2 text-sm leading-relaxed text-slate-600">Dependency for key tasks</dd>
                                 </div>
-                                
-                            </div>
+                            </dl>
                         </section>
 
                     </div>
