@@ -114,7 +114,7 @@
         html.theme-bold .border-y{border-top-width:2px;border-bottom-width:2px}
         html.theme-bold .border-t.pt-12{border-top-width:2px}
         /* hero image */
-        html.theme-bold .mb-12.rounded-xl{border:2px solid #0e0e0e;border-radius:1.5rem;box-shadow:8px 8px 0 #0e0e0e;background:#fff}
+        html.theme-bold .mb-12.rounded-xl{border-radius:1.5rem}
         /* coloured callouts become cards that keep their colour stripe */
         html.theme-bold .pl-5.border-l-4{background:#fff;border-top:2px solid #0e0e0e;border-right:2px solid #0e0e0e;border-bottom:2px solid #0e0e0e;border-left-width:10px;border-radius:1rem;padding:1rem 1.25rem;box-shadow:4px 4px 0 #0e0e0e}
         /* component cards, table, see-more cards */
@@ -156,6 +156,12 @@
         html.theme-bold .text-slate-800{font-family:'Bricolage Grotesque','Inter',sans-serif;font-weight:800}
         html.theme-bold .bg-gradient-to-br.rounded-xl{border:2px solid #0e0e0e;box-shadow:3px 3px 0 #0e0e0e}
         html.theme-dark .bg-teal-50\/50{background:rgba(45,212,191,.08)}
+        html.theme-dark .divide-slate-200>*{border-color:rgba(255,255,255,.1)!important}
+        html.theme-dark .stat-num{font-family:'JetBrains Mono',monospace;font-weight:500;color:#4ade80;letter-spacing:-0.02em}
+        html.theme-bold .stat-num{font-family:'Bricolage Grotesque','Inter',sans-serif;font-weight:800;letter-spacing:-0.03em}
+        html.theme-bold dl.border-y{border-top-width:2px;border-bottom-width:2px;border-color:#0e0e0e}
+        html.theme-bold dl.border-y>*{border-top-width:0!important;border-left-width:0!important;border-color:#0e0e0e!important}html.theme-bold dl.border-y>*+*{border-top-width:2px!important}
+        @media (min-width:640px){html.theme-bold dl.border-y>*+*{border-top-width:0!important;border-left-width:2px!important}}
         html.theme-bold .rounded-xl.overflow-hidden.border-1{border:2px solid #0e0e0e;border-radius:1rem}
     </style>
 </head>
@@ -266,7 +272,7 @@
 
                     <!-- Hero Image -->
                     <div
-                        class="mb-12 rounded-xl overflow-hidden border-2 border-slate-200/50 bg-white shadow-sm reveal h-[400px] sm:h-[500px] relative group">
+                        class="mb-12 rounded-xl overflow-hidden bg-white shadow-sm reveal h-[400px] sm:h-[500px] relative group">
                         <img src="assets/img/airport-shopping.png" alt="Airport Shopping App Design"
                             class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]">
                         <div class="absolute inset-0 from-black/10 to-transparent pointer-events-none">
@@ -394,7 +400,7 @@
                             </p>
 
                             <div
-                                class="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm p-4 lg:p-8">
+                                class="rounded-xl overflow-hidden bg-white shadow-sm p-4 lg:p-8">
                                 <img src="assets/img/task-flow.png" alt="User Journey Task Flow" class="w-full h-auto">
                             </div>
                         </section>
@@ -476,25 +482,25 @@
                             </p>
 
                             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                                <div class="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+                                <div class="rounded-xl overflow-hidden bg-white shadow-sm">
                                     <img src="assets/img/cart-page.png" alt="Final Design 1"
                                         class="w-full h-auto hover:scale-105 transition-transform duration-500">
                                 </div>
-                                <div class="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+                                <div class="rounded-xl overflow-hidden bg-white shadow-sm">
                                     <img src="assets/img/basic-details.png" alt="Final Design 2"
                                         class="w-full h-auto hover:scale-105 transition-transform duration-500">
                                 </div>
-                                <div class="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+                                <div class="rounded-xl overflow-hidden bg-white shadow-sm">
                                     <img src="assets/img/receive-otp.png" alt="Final Design 3"
                                         class="w-full h-auto hover:scale-105 transition-transform duration-500">
                                 </div>
-                                <!-- <div class="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+                                <!-- <div class="rounded-xl overflow-hidden bg-white shadow-sm">
                                 <img src="https://placehold.co/375x812/dbeafe/1e3a8a?text=Design+4" alt="Final Design 4" class="w-full h-auto hover:scale-105 transition-transform duration-500">
                             </div>
-                            <div class="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+                            <div class="rounded-xl overflow-hidden bg-white shadow-sm">
                                 <img src="https://placehold.co/375x812/dbeafe/1e3a8a?text=Design+5" alt="Final Design 5" class="w-full h-auto hover:scale-105 transition-transform duration-500">
                             </div>
-                            <div class="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+                            <div class="rounded-xl overflow-hidden bg-white shadow-sm">
                                 <img src="https://placehold.co/375x812/dbeafe/1e3a8a?text=Design+6" alt="Final Design 6" class="w-full h-auto hover:scale-105 transition-transform duration-500">
                             </div> -->
                             </div>
@@ -611,7 +617,7 @@
                                             <span class="inline-block px-3 py-1 rounded-full bg-red-50 text-red-700 text-xs font-bold uppercase tracking-wide ring-1 ring-inset ring-red-600/20">Before</span>
                                         </div>
                                         
-                                        <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50 relative aspect-[4/3]">
+                                        <div class="rounded-xl overflow-hidden bg-slate-50 relative aspect-[4/3]">
                                             <img src="https://images.unsplash.com/photo-1556742049-0cfed4f7a07d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtZXNzeSUyMGNoZWNrb3V0JTIwZm9ybSUyMG1vYmlsZXxlbnwxfHx8fDE3NzAwNjg0MjF8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" alt="Standard Guest Checkout" class="w-full h-full object-cover">
                                         </div>
                                         <p class="mt-4 text-slate-600 leading-relaxed text-sm">
@@ -625,7 +631,7 @@
                                             <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wide ring-1 ring-inset ring-blue-600/20">After</span>
                                         </div>
                                         
-                                        <div class="rounded-xl overflow-hidden border border-slate-200 bg-white aspect-[4/3]">
+                                        <div class="rounded-xl overflow-hidden bg-white aspect-[4/3]">
                                             <img src="https://images.unsplash.com/photo-1768106656273-f89f6ea27fbd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2JpbGUlMjBwYXltZW50JTIwYXBwbGUlMjBwYXklMjBjbGVhbiUyMHVpfGVufDF8fHx8MTc3MDA2Nzk4OXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" alt="Digital Wallet Checkout" class="w-full h-full object-cover">
                                         </div>
                                         <p class="mt-4 text-slate-600 leading-relaxed text-sm">
@@ -681,7 +687,7 @@
 
                             <!-- Card 1 -->
                             <a href="hotel-check-in-app.html"
-                                class="group relative block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-slate-200 h-full p-5">
+                                class="group relative block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all h-full p-5">
                                 <div class="flex flex-col gap-4 h-full">
                                     <div
                                         class="self-start inline-block px-2 py-0.5 rounded-full bg-slate-100 text-green-600 text-[10px] font-bold uppercase tracking-wider">
@@ -713,7 +719,7 @@
 
                             <!-- Card 2 -->
                             <a href="crm-application.html"
-                                class="group relative block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-slate-200 h-full p-5">
+                                class="group relative block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all h-full p-5">
                                 <div class="flex flex-col gap-4 h-full">
                                     <div
                                         class="self-start inline-block px-2 py-0.5 rounded-full bg-slate-100 text-green-600 text-[10px] font-bold uppercase tracking-wider">

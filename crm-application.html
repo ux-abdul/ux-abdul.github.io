@@ -113,7 +113,7 @@
         html.theme-bold .border-y{border-top-width:2px;border-bottom-width:2px}
         html.theme-bold .border-t.pt-12{border-top-width:2px}
         /* hero image */
-        html.theme-bold .mb-12.rounded-xl{border:2px solid #0e0e0e;border-radius:1.5rem;box-shadow:8px 8px 0 #0e0e0e;background:#fff}
+        html.theme-bold .mb-12.rounded-xl{border-radius:1.5rem}
         /* coloured callouts become cards that keep their colour stripe */
         html.theme-bold .pl-5.border-l-4{background:#fff;border-top:2px solid #0e0e0e;border-right:2px solid #0e0e0e;border-bottom:2px solid #0e0e0e;border-left-width:10px;border-radius:1rem;padding:1rem 1.25rem;box-shadow:4px 4px 0 #0e0e0e}
         /* component cards, table, see-more cards */
@@ -155,6 +155,12 @@
         html.theme-bold .text-slate-800{font-family:'Bricolage Grotesque','Inter',sans-serif;font-weight:800}
         html.theme-bold .bg-gradient-to-br.rounded-xl{border:2px solid #0e0e0e;box-shadow:3px 3px 0 #0e0e0e}
         html.theme-dark .bg-teal-50\/50{background:rgba(45,212,191,.08)}
+        html.theme-dark .divide-slate-200>*{border-color:rgba(255,255,255,.1)!important}
+        html.theme-dark .stat-num{font-family:'JetBrains Mono',monospace;font-weight:500;color:#4ade80;letter-spacing:-0.02em}
+        html.theme-bold .stat-num{font-family:'Bricolage Grotesque','Inter',sans-serif;font-weight:800;letter-spacing:-0.03em}
+        html.theme-bold dl.border-y{border-top-width:2px;border-bottom-width:2px;border-color:#0e0e0e}
+        html.theme-bold dl.border-y>*{border-top-width:0!important;border-left-width:0!important;border-color:#0e0e0e!important}html.theme-bold dl.border-y>*+*{border-top-width:2px!important}
+        @media (min-width:640px){html.theme-bold dl.border-y>*+*{border-top-width:0!important;border-left-width:2px!important}}
         html.theme-bold .rounded-xl.overflow-hidden.border-1{border:2px solid #0e0e0e;border-radius:1rem}
     </style>
 </head>
@@ -260,7 +266,7 @@
 
                     <!-- Hero Image -->
                     <!-- <div
-                        class="mb-12 rounded-xl overflow-hidden border-2 border-slate-200/50 bg-white shadow-sm reveal">
+                        class="mb-12 rounded-xl overflow-hidden bg-white shadow-sm reveal">
                         <img loading="lazy" src="assets/img/hotel-main-preview.png" alt="Hotel Check-in App Interface"
                             class="w-full h-auto object-cover">
                     </div> -->
@@ -270,7 +276,7 @@
                         <!-- 1 -->
                         <div class="space-y-4">
                             <div
-                                class="rounded-xl overflow-hidden border-1 border-slate-200 bg-slate-100 relative group transition-colors">
+                                class="rounded-xl overflow-hidden bg-slate-100 relative group transition-colors">
 
                                 <video
                                     data-video
@@ -500,7 +506,7 @@
                                         <!-- 1 -->
                                         <div class="space-y-4">
                                             <div
-                                                class="rounded-xl overflow-hidden border-1 border-slate-200 bg-slate-100 relative group transition-colors">
+                                                class="rounded-xl overflow-hidden bg-slate-100 relative group transition-colors">
 
                                                 <video
                                                     data-video
@@ -565,7 +571,7 @@
                                         <!-- 1 -->
                                         <div class="space-y-4">
                                             <div
-                                                class="rounded-xl overflow-hidden border-1 border-slate-200 bg-slate-100 relative group transition-colors">
+                                                class="rounded-xl overflow-hidden bg-slate-100 relative group transition-colors">
 
                                                 <video
                                                     data-video
@@ -629,7 +635,7 @@
                                         <!-- 1 -->
                                         <div class="space-y-4">
                                             <div
-                                                class="rounded-xl overflow-hidden border-1 border-slate-200 bg-slate-100 relative group transition-colors">
+                                                class="rounded-xl overflow-hidden bg-slate-100 relative group transition-colors">
 
                                                 <video
                                                     data-video
@@ -683,7 +689,7 @@
 
                                             <!-- Video Container -->
                                             <div
-                                            class="w-full max-w-[420px] mx-auto rounded-xl overflow-hidden border-1 border-slate-200 bg-slate-100 relative group transition-colors">
+                                            class="w-full max-w-[420px] mx-auto rounded-xl overflow-hidden bg-slate-100 relative group transition-colors">
 
                                                 <video
                                                     data-video
@@ -820,7 +826,7 @@
 
                             <!-- Card 1 -->
                             <a href="online-shopping-at-airport.html"
-                                class="group relative block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-slate-200 h-full p-5">
+                                class="group relative block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all h-full p-5">
                                 <div class="flex flex-col gap-4 h-full">
                                     <div
                                         class="self-start inline-block px-2 py-0.5 rounded-full bg-slate-100 text-green-600 text-[10px] font-bold uppercase tracking-wider">
@@ -855,7 +861,7 @@
 
                             <!-- Card 2 -->
                             <a href="hotel-check-in-app.html"
-                                class="group relative block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-slate-200 h-full p-5">
+                                class="group relative block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all h-full p-5">
                                 <div class="flex flex-col gap-4 h-full">
                                     <div
                                         class="self-start inline-block px-2 py-0.5 rounded-full bg-slate-100 text-green-600 text-[10px] font-bold uppercase tracking-wider">
