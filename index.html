@@ -2,7 +2,7 @@
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N77745W5');</script>
 <title>Abdul Hasib – Lead Product UX/UI Designer based in Hyderabad, India</title><meta name="description" content="Lead Product UX/UI Designer with 10 years of experience designing AI, enterprise and data-heavy products.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230e0e0e%22 /><text x=%2250%22 y=%2250%22 font-family=%22Arial, sans-serif%22 font-size=%2260%22 font-weight=%22bold%22 fill=%22%23c6f432%22 text-anchor=%22middle%22 dy=%22.35em%22>AH</text></svg>">
-<script src="https://cdn.tailwindcss.com"></script><script>tailwind.config={theme:{extend:{colors:{ink:'#0e0e0e',cream:'#f4efe6',lime:'#c6f432'},fontFamily:{display:['Bricolage Grotesque','Inter','sans-serif']}}}}</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}.reveal.on{opacity:1;transform:none}
@@ -114,6 +114,19 @@ body.theme-version #contact{margin-top:6rem}
   body.theme-version #about,body.theme-version #impact,body.theme-version #projects,body.theme-version #pov,body.theme-version #journey,body.theme-version #toolbox{margin-bottom:10rem}
   body.theme-version #contact{margin-top:6rem} /* + the 4rem padding at the bottom of the main column = 10rem */
 }
+/* Stat numbers use the display face (same as the name) */
+body.theme-version .impact-stats dd:first-child{font-family:'Inter Tight','Inter',sans-serif;font-weight:600;letter-spacing:-0.02em}
+/* Large screens: stats sit to the right of the hero, stacked */
+@media (min-width:1280px){
+  body.theme-version .hero-fold{display:grid;grid-template-columns:minmax(0,1fr) 13rem;column-gap:2.5rem;align-items:center;margin-bottom:10rem}
+  body.theme-version .hero-fold #about,body.theme-version .hero-fold #impact{margin-bottom:0}
+  body.theme-version .hero-fold .impact-stats{grid-template-columns:1fr;padding-top:0;padding-bottom:0}
+  body.theme-version .hero-fold .impact-stats>div{padding:.9rem 0!important;border-left-width:0!important;border-top-width:0}
+  body.theme-version .hero-fold .impact-stats dd:first-child{font-size:1.75rem;line-height:1.2}
+  body.theme-version .hero-fold .impact-stats dd+dd{margin-top:.35rem;line-height:1.5}
+  body.theme-version .hero-fold .impact-stats>div+div{border-top-width:1px!important}
+  body.theme-version .hero-fold #impact h2{margin-bottom:1rem}
+}
 /* "A decade, in numbers": 1 column on phones, 2x2 on tablets, 4 in a row on desktop */
 .impact-stats>div{border-color:#e2e8f0;border-style:solid;border-width:0}
 .impact-stats>div+div{border-top-width:1px}
@@ -130,8 +143,17 @@ body.theme-dark.theme-version #impact dl,body.theme-dark.theme-version #impact d
   #nav-pill,#nav-menu-panel ul{background-color:rgba(248,250,252,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
   body.theme-dark #nav-pill,body.theme-dark #nav-menu-panel ul{background-color:rgba(17,19,23,.96)}
 }
+/* Selected work cards: soft gradient, text on top, mockup rising from the bottom edge */
+.project-card{background:radial-gradient(120% 90% at 85% 0%,var(--tint) 0%,rgba(255,255,255,0) 60%),linear-gradient(180deg,#fff,#fff)}
+body.theme-dark .project-card{background:radial-gradient(120% 90% at 85% 0%,color-mix(in srgb,var(--tint) 14%,transparent) 0%,transparent 60%),#15171b}
+
+
+
+
+
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
-</style></head>
+</style><link rel="stylesheet" href="assets/css/tailwind.css">
+</head>
 <body class="theme-version relative min-h-screen bg-slate-50 selection:bg-green-300 selection:text-green-900"><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N77745W5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="style-bar" role="region" aria-label="Choose portfolio style"><span class="brand">Abdul Hasib · Portfolio</span><div style="display:flex;align-items:center;gap:10px"><span class="lab" style="color:#aaa">Style</span><div class="seg" id="seg">
 <button type="button" data-style="version" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>Light</button>
@@ -441,6 +463,8 @@ body.theme-dark.theme-version #impact dl,body.theme-dark.theme-version #impact d
             <main id="main-content" tabindex="-1" data-expanded="false" class="lg:order-1 lg:w-[72%] lg:py-16">
 
             <!-- About In tro Section -->
+            <!-- First fold: hero + "A decade, in numbers" side by side on large screens -->
+            <div class="hero-fold">
             <section id="about" class="mb-16 scroll-mt-28 md:mb-20 lg:mb-32 lg:scroll-mt-32" aria-label="About me">
                 <h2 class="sr-only">About</h2>
                 <div class="reveal mt-6 lg:mt-0">
@@ -462,7 +486,7 @@ body.theme-dark.theme-version #impact dl,body.theme-dark.theme-version #impact d
                     <!-- Intro -->
                     <div class="mt-8 lg:mt-10 lg:w-0 lg:min-w-full">
                         <div class="max-w-[46rem] lg:max-w-none">
-                            <p class="hero-intro text-[1.2rem] font-normal leading-[1.6] text-slate-700 sm:text-[1.35rem] lg:text-[1rem] xl:text-[1.21rem]"><span class="intro-lead lg:block lg:whitespace-nowrap">For 10 years I’ve turned dense, data-heavy workflows into clear, human-centred experiences.</span> <span class="lg:block lg:whitespace-nowrap">Right now I’m shaping generative AI tools that augment people’s work and keep them in control.</span></p>
+                            <p class="hero-intro text-[1.2rem] font-normal leading-[1.6] text-slate-700 sm:text-[1.35rem] lg:text-[1rem] xl:text-[1.125rem]"><span class="intro-lead lg:block lg:whitespace-nowrap">For 10 years I’ve turned dense, data-heavy workflows into clear, human-centred experiences.</span> <span class="lg:block lg:whitespace-nowrap">Right now I’m shaping generative AI tools that augment people’s work and keep them in control.</span></p>
                             <div class="mt-8 flex flex-wrap gap-3"><a href="#projects" class="inline-flex h-12 items-center rounded-full bg-[#4ade80] px-6 text-sm font-semibold text-slate-900 shadow-lg shadow-green-500/20 transition-all hover:scale-105 active:scale-95">See the work</a><a href="assets/Abdul-Hasib_Product-Designer.pdf" download="Abdul-Hasib_Product-Designer.pdf" class="inline-flex h-12 items-center rounded-full bg-white px-6 text-sm font-semibold text-green-700 ring-1 ring-slate-200 transition-all hover:scale-105 hover:bg-[#4ade80] hover:text-slate-900 active:scale-95">Download resume</a></div>
                         </div>
                     </div>
@@ -470,7 +494,8 @@ body.theme-dark.theme-version #impact dl,body.theme-dark.theme-version #impact d
                 </div>
             </section>
 
-            <section id="impact" class="mb-16 scroll-mt-28 reveal lg:mb-24" aria-label="Impact in numbers"><h2 class="mb-6 text-xs font-semibold uppercase tracking-[0.14em] text-slate-900">A decade, in numbers</h2><dl class="impact-stats grid border-y border-slate-200 py-2 sm:grid-cols-2 lg:grid-cols-4 lg:py-6"><div class="py-5 lg:px-6 lg:py-0 lg:first:pl-0 lg:last:pr-0"><dd class="text-3xl font-bold tracking-tight text-slate-900 lg:text-[2rem]">10+</dd><dd class="mt-2 text-sm leading-relaxed text-slate-600">Years designing complex, data-heavy products</dd></div><div class="py-5 lg:px-6 lg:py-0 lg:first:pl-0 lg:last:pr-0"><dd class="text-3xl font-bold tracking-tight text-slate-900 lg:text-[2rem]">4</dd><dd class="mt-2 text-sm leading-relaxed text-slate-600">Companies, from a 0-to-1 startup to large enterprise teams</dd></div><div class="py-5 lg:px-6 lg:py-0 lg:first:pl-0 lg:last:pr-0"><dd class="text-3xl font-bold tracking-tight text-slate-900 lg:text-[2rem]">10</dd><dd class="mt-2 text-sm leading-relaxed text-slate-600">Domains, from FinTech and hospitality to AI and industrial tech</dd></div><div class="py-5 lg:px-6 lg:py-0 lg:first:pl-0 lg:last:pr-0"><dd class="text-3xl font-bold tracking-tight text-slate-900 lg:text-[2rem]">5</dd><dd class="mt-2 text-sm leading-relaxed text-slate-600">Regions served: USA, Australia, Europe, UAE and India</dd></div></dl></section>
+            <section id="impact" class="mb-16 scroll-mt-28 reveal lg:mb-24" aria-label="Impact in numbers"><h2 class="mb-6 text-xs font-semibold uppercase tracking-[0.14em] text-slate-600 sm:text-sm">A decade, in numbers</h2><dl class="impact-stats grid border-y border-slate-200 py-2 sm:grid-cols-2 lg:grid-cols-4 lg:py-6"><div class="py-5 lg:px-6 lg:py-0 lg:first:pl-0 lg:last:pr-0"><dd class="text-3xl font-bold tracking-tight text-slate-900 lg:text-[1.5rem] lg:whitespace-nowrap">10+ Years</dd><dd class="mt-2 text-sm leading-relaxed text-slate-600">Designing complex, data-heavy products</dd></div><div class="py-5 lg:px-6 lg:py-0 lg:first:pl-0 lg:last:pr-0"><dd class="text-3xl font-bold tracking-tight text-slate-900 lg:text-[1.5rem] lg:whitespace-nowrap">4 Companies</dd><dd class="mt-2 text-sm leading-relaxed text-slate-600">From a 0-to-1 startup to enterprise teams</dd></div><div class="py-5 lg:px-6 lg:py-0 lg:first:pl-0 lg:last:pr-0"><dd class="text-3xl font-bold tracking-tight text-slate-900 lg:text-[1.5rem] lg:whitespace-nowrap">10 Domains</dd><dd class="mt-2 text-sm leading-relaxed text-slate-600">Including FinTech, AI and industrial tech</dd></div><div class="py-5 lg:px-6 lg:py-0 lg:first:pl-0 lg:last:pr-0"><dd class="text-3xl font-bold tracking-tight text-slate-900 lg:text-[1.5rem] lg:whitespace-nowrap">5 Regions</dd><dd class="mt-2 text-sm leading-relaxed text-slate-600">USA, Australia, Europe, UAE and India</dd></div></dl></section>
+            </div>
 
             <!-- Skills & Tools land here on mobile/tablet (below About); JS moves the
                     #sidebar-details block here below lg, and back into the sidebar at lg+ -->
@@ -481,7 +506,7 @@ body.theme-dark.theme-version #impact dl,body.theme-dark.theme-version #impact d
                 aria-label="Selected projects">
                 <div class="mb-5">
                     <h2 class="hero-title text-[2.75rem] text-slate-900 sm:text-5xl lg:text-[4rem]">Selected work<span class="text-green-700">.</span></h2>
-                </div><p class="mb-10 text-[15px] leading-[1.75] text-slate-700 md:whitespace-nowrap">AI, enterprise and consumer products, from 0-to-1 builds to legacy redesigns.</p>
+                </div><p class="mb-8 text-[15px] leading-[1.75] text-slate-700 md:whitespace-nowrap">AI, enterprise and consumer products, from 0-to-1 builds to legacy redesigns.</p>
 
                 <!-- Expand/Collapse Button (hidden — state is now driven by scroll position) -->
                 <div class="mb-8 hidden items-center reveal">
@@ -496,239 +521,80 @@ body.theme-dark.theme-version #impact dl,body.theme-dark.theme-version #impact d
                     </button>
                 </div>
 
-                <div>
-                    <!-- Project Document Verification-->
-                    <div
-                        class="group relative grid gap-4 p-4 sm:grid-cols-8 sm:gap-6 md:gap-12 lg:p-6 mb-16 lg:mb-20 last:mb-0 items-start sm:items-center reveal">
-                        <div
-                            class="absolute inset-0 z-0 rounded-xl bg-white ring-1 ring-slate-200/60 transition motion-reduce:transition-none lg:group-hover:ring-slate-300 lg:group-hover:shadow-sm">
+                <div class="project-grid grid gap-6 md:grid-cols-2 lg:gap-8">
+                    <article class="project-card group relative flex cursor-pointer focus-within:ring-2 focus-within:ring-green-600 flex-col overflow-hidden rounded-2xl ring-1 ring-slate-200/60 transition hover:shadow-md hover:ring-slate-300 reveal" style="--tint:#e0f2fe">
+                        <div class="px-6 pt-7 sm:px-8 sm:pt-8">
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                            <ul class="flex flex-wrap gap-2" aria-label="Technologies used"><li><div class="flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">Hospitality</div></li><li><div class="flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">CRM</div></li><li><div class="flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">SaaS</div></li></ul>
                         </div>
-
-                        <!-- Thumbnail -->
-                        <div class="z-10 sm:col-span-4">
-                            <div
-                                class="rounded-lg border-1 border-slate-200/50 overflow-hidden hover:border-slate-300 transition-colors bg-white">
-                                <img decoding="async" src="assets/img/service-assitant-thumb.png" alt="Screens from the Service Assistant AI tool for field engineers"
-                                    class="object-cover w-full h-auto aspect-[4/3] hover:scale-105 transition-transform duration-500">
-                            </div>
+                            <h3 class="mt-5 text-xl font-semibold leading-tight tracking-tight sm:text-2xl text-slate-900"><a href="hotel-check-in-app.html" aria-label="View project: Hotel Check-in" class="after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus:outline-none">Hotel Check-in</a></h3>
+                            <p class="mt-2 max-w-md text-sm leading-relaxed text-slate-600 project-description line-clamp-2">Streamlining guest check-in and membership enrollment to cut wait times and improve operational efficiency.</p>
                         </div>
-
-                        <!-- Content -->
-                        <div class="z-10 sm:col-span-4">
-                            <div class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-                                <span class="text-xs font-medium tabular-nums tracking-wider text-slate-900"><span class="sr-only">Project </span>01</span>
-                                <span class="h-px w-10 shrink-0 bg-slate-300" aria-hidden="true"></span>
-                                <ul class="flex flex-wrap gap-2" aria-label="Technologies used"><li><div class="flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">AI</div></li><li><div class="flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">Field service</div></li><li><div class="flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">Conversational</div></li></ul>
-                            </div>
-
-                            <h3 class="font-bold leading-snug tracking-tight text-slate-900 text-xl sm:text-[1.375rem]">Service Assistant: An AI Tool for Lift-Truck Field Engineers</h3>
-                            <p class="mt-3 text-sm leading-relaxed text-slate-600 project-description line-clamp-4">An AI tool that gives service engineers cited answers from thousands of pages of manuals in seconds.</p>
-
-                            <div class="mt-6 flex flex-wrap gap-3 relative z-20">
-                                <a href="service-assistant.html" aria-label="View project: Service Assistant: An AI Tool for Lift-Truck Field Engineers"
-                                    class="group inline-flex h-12 w-[calc((100vw-4.5rem)/2)] items-center justify-center gap-2 rounded-full bg-[#4ade80] px-3 text-[13px] font-semibold text-slate-900 ring-1 ring-[#4ade80] shadow-lg shadow-green-500/20 sm:w-auto sm:bg-white sm:px-6 sm:text-sm sm:text-green-700 sm:ring-slate-200 sm:shadow-sm sm:shadow-black/5 transition-all hover:scale-105 hover:bg-[#4ade80] hover:ring-[#4ade80] hover:text-slate-900 hover:shadow-lg hover:shadow-green-500/20 active:scale-95">
-                                    View Project <svg class="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-                                </a>
-                                <!-- <a href="#" class="group inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-900 ring-1 ring-slate-200 transition-all hover:scale-105 hover:bg-[#4ade80] hover:ring-[#4ade80] hover:shadow-lg hover:shadow-green-500/20 active:scale-95 shadow-sm">
-                                    Prototype <svg class="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-                                </a> -->
-                            </div>
+                        <div class="project-media mt-auto px-6 pt-8 sm:px-8">
+                            <div><img decoding="async" loading="lazy" src="assets/img/hotel1.jpg" alt="Hotel check-in app screens showing the guest check-in and membership enrollment flow" class="block h-auto w-full"></div>
                         </div>
-                    </div>
-
-                    <!-- Project 2 Document Verification-->
-                    <div
-                        class="group relative grid gap-4 p-4 sm:grid-cols-8 sm:gap-6 md:gap-12 lg:p-6 mb-16 lg:mb-20 last:mb-0 items-start sm:items-center reveal">
-                        <div
-                            class="absolute inset-0 z-0 rounded-xl bg-white ring-1 ring-slate-200/60 transition motion-reduce:transition-none lg:group-hover:ring-slate-300 lg:group-hover:shadow-sm">
+                    </article>
+                    <article class="project-card group relative flex cursor-pointer focus-within:ring-2 focus-within:ring-green-600 flex-col overflow-hidden rounded-2xl ring-1 ring-slate-200/60 transition hover:shadow-md hover:ring-slate-300 reveal" style="--tint:#d1fae5">
+                        <div class="px-6 pt-7 sm:px-8 sm:pt-8">
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                            <ul class="flex flex-wrap gap-2" aria-label="Technologies used"><li><div class="flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">AI</div></li><li><div class="flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">Field service</div></li><li><div class="flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">Conversational</div></li></ul>
                         </div>
-
-                        <!-- Thumbnail -->
-                        <div class="z-10 sm:col-span-4">
-                            <div
-                                class="rounded-lg border-1 border-slate-200/50 overflow-hidden hover:border-slate-300 transition-colors bg-white">
-                                <img decoding="async" src="assets/img/doc-verification.png" alt="Screens from the AI-assisted document verification application, comparing documents side by side"
-                                    class="object-cover w-full h-auto aspect-[4/3] hover:scale-105 transition-transform duration-500">
-                            </div>
+                            <h3 class="mt-5 text-xl font-semibold leading-tight tracking-tight sm:text-2xl text-slate-900"><a href="service-assistant.html" aria-label="View project: Service Assistant" class="after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus:outline-none">Service Assistant</a></h3>
+                            <p class="mt-2 max-w-md text-sm leading-relaxed text-slate-600 project-description line-clamp-2">An AI tool that gives service engineers cited answers from thousands of pages of manuals in seconds.</p>
                         </div>
-
-                        <!-- Content -->
-                        <div class="z-10 sm:col-span-4">
-                            <div class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-                                <span class="text-xs font-medium tabular-nums tracking-wider text-slate-900"><span class="sr-only">Project </span>02</span>
-                                <span class="h-px w-10 shrink-0 bg-slate-300" aria-hidden="true"></span>
-                                <ul class="flex flex-wrap gap-2" aria-label="Technologies used"><li><div class="flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">AI</div></li><li><div class="flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">EdTech</div></li><li><div class="flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">Validation</div></li></ul>
-                            </div>
-
-                            <h3 class="font-bold leading-snug tracking-tight text-slate-900 text-xl sm:text-[1.375rem]">AI-assisted Document Verification</h3>
-                            <p class="mt-3 text-sm leading-relaxed text-slate-600 project-description line-clamp-4">A human-in-the-loop experience: AI handles the repetitive comparison work, while people keep control of the final decision.</p>
-
-                            <div class="mt-6 flex flex-wrap gap-3 relative z-20">
-                                <a href="ai-assisted-document-verification.html" aria-label="View project: AI-assisted Document Verification"
-                                    class="group inline-flex h-12 w-[calc((100vw-4.5rem)/2)] items-center justify-center gap-2 rounded-full bg-[#4ade80] px-3 text-[13px] font-semibold text-slate-900 ring-1 ring-[#4ade80] shadow-lg shadow-green-500/20 sm:w-auto sm:bg-white sm:px-6 sm:text-sm sm:text-green-700 sm:ring-slate-200 sm:shadow-sm sm:shadow-black/5 transition-all hover:scale-105 hover:bg-[#4ade80] hover:ring-[#4ade80] hover:text-slate-900 hover:shadow-lg hover:shadow-green-500/20 active:scale-95">
-                                    View Project <svg class="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-                                </a>
-                                <!-- <a href="#" class="group inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-900 ring-1 ring-slate-200 transition-all hover:scale-105 hover:bg-[#4ade80] hover:ring-[#4ade80] hover:shadow-lg hover:shadow-green-500/20 active:scale-95 shadow-sm">
-                                    Prototype <svg class="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-                                </a> -->
-                            </div>
+                        <div class="project-media mt-auto px-6 pt-8 sm:px-8">
+                            <div><img decoding="async" loading="lazy" src="assets/img/service-assitant-thumb.png" alt="Screens from the Service Assistant AI tool for field engineers" class="block h-auto w-full"></div>
                         </div>
-                    </div>
-                    
-                    <!-- Project 3 Hotel Check-in-->
-                    <div
-                        class="group relative grid gap-4 p-4 sm:grid-cols-8 sm:gap-6 md:gap-12 lg:p-6 mb-16 lg:mb-20 last:mb-0 items-start sm:items-center reveal">
-                        <div
-                            class="absolute inset-0 z-0 rounded-xl bg-white ring-1 ring-slate-200/60 transition motion-reduce:transition-none lg:group-hover:ring-slate-300 lg:group-hover:shadow-sm">
+                    </article>
+                    <article class="project-card group relative flex cursor-pointer focus-within:ring-2 focus-within:ring-green-600 flex-col overflow-hidden rounded-2xl ring-1 ring-slate-200/60 transition hover:shadow-md hover:ring-slate-300 reveal" style="--tint:#ede9fe">
+                        <div class="px-6 pt-7 sm:px-8 sm:pt-8">
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                            <ul class="flex flex-wrap gap-2" aria-label="Technologies used"><li><div class="flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">AI</div></li><li><div class="flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">EdTech</div></li><li><div class="flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">Validation</div></li></ul>
                         </div>
-
-                        <!-- Thumbnail -->
-                        <div class="z-10 sm:col-span-4">
-                            <div
-                                class="rounded-lg border-1 border-slate-200/50 overflow-hidden hover:border-slate-300 transition-colors bg-white">
-                                <img decoding="async" src="assets/img/hotel1.jpg" alt="Hotel check-in app screens showing the guest check-in and membership enrollment flow"
-                                    class="object-cover w-full h-auto aspect-[4/3] hover:scale-105 transition-transform duration-500">
-                            </div>
+                            <h3 class="mt-5 text-xl font-semibold leading-tight tracking-tight sm:text-2xl text-slate-900"><a href="ai-assisted-document-verification.html" aria-label="View project: Document Verification" class="after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus:outline-none">Document Verification</a></h3>
+                            <p class="mt-2 max-w-md text-sm leading-relaxed text-slate-600 project-description line-clamp-2">A human-in-the-loop experience: AI handles the repetitive comparison work, while people keep control of the final decision.</p>
                         </div>
-
-                        <!-- Content -->
-                        <div class="z-10 sm:col-span-4">
-                            <div class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-                                <span class="text-xs font-medium tabular-nums tracking-wider text-slate-900"><span class="sr-only">Project </span>03</span>
-                                <span class="h-px w-10 shrink-0 bg-slate-300" aria-hidden="true"></span>
-                                <ul class="flex flex-wrap gap-2" aria-label="Technologies used"><li><div class="flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">Hospitality</div></li><li><div class="flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">CRM</div></li><li><div class="flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">SaaS</div></li></ul>
-                            </div>
-
-                            <h3 class="font-bold leading-snug tracking-tight text-slate-900 text-xl sm:text-[1.375rem]">Hotel Check-in App: New Feature Integration</h3>
-                            <p class="mt-3 text-sm leading-relaxed text-slate-600 project-description line-clamp-4">Streamlining guest check-in and membership enrollment to cut wait times and improve operational efficiency.</p>
-
-                            <div class="mt-6 flex flex-wrap gap-3 relative z-20">
-                                <a href="hotel-check-in-app.html" aria-label="View project: Hotel Check-in App: New Feature Integration"
-                                    class="group inline-flex h-12 w-[calc((100vw-4.5rem)/2)] items-center justify-center gap-2 rounded-full bg-[#4ade80] px-3 text-[13px] font-semibold text-slate-900 ring-1 ring-[#4ade80] shadow-lg shadow-green-500/20 sm:w-auto sm:bg-white sm:px-6 sm:text-sm sm:text-green-700 sm:ring-slate-200 sm:shadow-sm sm:shadow-black/5 transition-all hover:scale-105 hover:bg-[#4ade80] hover:ring-[#4ade80] hover:text-slate-900 hover:shadow-lg hover:shadow-green-500/20 active:scale-95">
-                                    View Project <svg class="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-                                </a>
-                                <!-- <a href="#" class="group inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-900 ring-1 ring-slate-200 transition-all hover:scale-105 hover:bg-[#4ade80] hover:ring-[#4ade80] hover:shadow-lg hover:shadow-green-500/20 active:scale-95 shadow-sm">
-                                    Prototype <svg class="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-                                </a> -->
-                            </div>
+                        <div class="project-media mt-auto px-6 pt-8 sm:px-8">
+                            <div><img decoding="async" loading="lazy" src="assets/img/doc-verification.png" alt="Screens from the AI-assisted document verification application, comparing documents side by side" class="block h-auto w-full"></div>
                         </div>
-                    </div>
-
-                    <!-- Project 4 CRM Application-->
-                    <div
-                        class="group relative grid gap-4 p-4 sm:grid-cols-8 sm:gap-6 md:gap-12 lg:p-6 mb-16 lg:mb-20 last:mb-0 items-start sm:items-center reveal">
-                        <div
-                            class="absolute inset-0 z-0 rounded-xl bg-white ring-1 ring-slate-200/60 transition motion-reduce:transition-none lg:group-hover:ring-slate-300 lg:group-hover:shadow-sm">
+                    </article>
+                    <article class="project-card group relative flex cursor-pointer focus-within:ring-2 focus-within:ring-green-600 flex-col overflow-hidden rounded-2xl ring-1 ring-slate-200/60 transition hover:shadow-md hover:ring-slate-300 reveal" style="--tint:#fef3c7">
+                        <div class="px-6 pt-7 sm:px-8 sm:pt-8">
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                            <ul class="flex flex-wrap gap-2" aria-label="Technologies used"><li><div class="flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">CRM</div></li><li><div class="flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">MS 365</div></li><li><div class="flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">FinTech</div></li></ul>
                         </div>
-                        <div class="z-10 sm:col-span-4">
-                            <div
-                                class="rounded-lg border-1 border-slate-200/50 overflow-hidden hover:border-slate-300 transition-colors bg-white">
-                                <img decoding="async" src="assets/img/crm-thumb.png"
-                                    alt="Mobile CRM interface for hospitality staff showing guest information"
-                                    class="object-cover w-full h-auto aspect-[4/3] hover:scale-105 transition-transform duration-500">
-                            </div>
+                            <h3 class="mt-5 text-xl font-semibold leading-tight tracking-tight sm:text-2xl text-slate-900"><a href="crm-application.html" aria-label="View project: Hospitality CRM" class="after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus:outline-none">Hospitality CRM</a></h3>
+                            <p class="mt-2 max-w-md text-sm leading-relaxed text-slate-600 project-description line-clamp-2">A lightweight CRM layered on Microsoft 365, optimized for small devices so waitstaff can update guest information in real time.</p>
                         </div>
-                        <div class="z-10 sm:col-span-4">
-                            <div class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-                                <span class="text-xs font-medium tabular-nums tracking-wider text-slate-900"><span class="sr-only">Project </span>04</span>
-                                <span class="h-px w-10 shrink-0 bg-slate-300" aria-hidden="true"></span>
-                                <ul class="flex flex-wrap gap-2" aria-label="Technologies used"><li><div class="flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">CRM</div></li><li><div class="flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">MS 365</div></li><li><div class="flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">FinTech</div></li></ul>
-                            </div>
-                            <h3 class="font-bold leading-snug tracking-tight text-slate-900 text-xl sm:text-[1.375rem]">CRM for a Hospitality Management Company</h3>
-                            <p class="mt-3 text-sm leading-relaxed text-slate-600 project-description line-clamp-4">A lightweight CRM layered on Microsoft 365, optimized for small devices so waitstaff can update guest information in real time.</p>
-                            <div class="mt-6 flex flex-wrap gap-3 relative z-20">
-                                <a href="crm-application.html" aria-label="View project: CRM for a Hospitality Management Company"
-                                    class="group inline-flex h-12 w-[calc((100vw-4.5rem)/2)] items-center justify-center gap-2 rounded-full bg-[#4ade80] px-3 text-[13px] font-semibold text-slate-900 ring-1 ring-[#4ade80] shadow-lg shadow-green-500/20 sm:w-auto sm:bg-white sm:px-6 sm:text-sm sm:text-green-700 sm:ring-slate-200 sm:shadow-sm sm:shadow-black/5 transition-all hover:scale-105 hover:bg-[#4ade80] hover:ring-[#4ade80] hover:text-slate-900 hover:shadow-lg hover:shadow-green-500/20 active:scale-95">
-                                    View Project <svg class="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-                                </a>
-                                <!-- <a href="#"
-                                    class="group inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 shadow-sm">
-                                    Coming Soon..
-                                </a> -->
-                                <!-- <a href="#" class="group inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-900 ring-1 ring-slate-200 transition-all hover:scale-105 hover:bg-[#4ade80] hover:ring-[#4ade80] hover:shadow-lg hover:shadow-green-500/20 active:scale-95 shadow-sm">
-                                    Demo <svg class="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-                                </a> -->
-                            </div>
+                        <div class="project-media mt-auto px-6 pt-8 sm:px-8">
+                            <div><img decoding="async" loading="lazy" src="assets/img/crm-thumb.png" alt="Mobile CRM interface for hospitality staff showing guest information" class="block h-auto w-full"></div>
                         </div>
-                    </div>
-
-                    <!-- Project 5 Locked -->
-                    <div
-                        class="group relative grid gap-4 p-4 sm:grid-cols-8 sm:gap-6 md:gap-12 lg:p-6 mb-16 lg:mb-20 last:mb-0 items-start sm:items-center reveal">
-                        <div
-                            class="absolute inset-0 z-0 rounded-xl bg-white ring-1 ring-slate-200/60 transition motion-reduce:transition-none lg:group-hover:ring-slate-300 lg:group-hover:shadow-sm">
+                    </article>
+                    <article class="project-card group flex flex-col overflow-hidden rounded-2xl ring-1 ring-slate-200/60 transition hover:shadow-md hover:ring-slate-300 reveal" style="--tint:#e2e8f0">
+                        <div class="px-6 pt-7 sm:px-8 sm:pt-8">
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                            <ul class="flex flex-wrap gap-2" aria-label="Technologies used"><li><div class="flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">IndustrialTech</div></li><li><div class="flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">Enterprise</div></li><li><div class="flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">B2B</div></li></ul>
                         </div>
-
-                        <!-- Thumbnail -->
-                        <div class="z-10 sm:col-span-4">
-                            <div
-                                class="rounded-lg border-1 border-slate-200/50 overflow-hidden hover:border-slate-300 transition-colors bg-white">
-                                <img decoding="async" src="assets/img/locked-light.png" alt="Locked preview of the industrial work order and operations management system (available on request)"
-                                    class="object-cover w-full h-auto aspect-[4/3] hover:scale-105 transition-transform duration-500">
-                            </div>
+                            <h3 class="mt-5 text-xl font-semibold leading-tight tracking-tight sm:text-2xl text-slate-900">Industrial Work Orders</h3>
+                            <p class="mt-2 max-w-md text-sm leading-relaxed text-slate-600 project-description line-clamp-2">A leading industrial manufacturer with sites across the USA needed consistent work orders and operations tracking at scale.</p>
+                            <div class="mt-3"><p class="flex items-center gap-2 text-sm text-slate-600"><i aria-hidden="true" class="fa-solid fa-lock text-xs text-green-700"></i><span>Open for discussion 1:1</span></p></div>
                         </div>
-
-                        <!-- Content -->
-                        <div class="z-10 sm:col-span-4">
-                            <div class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-                                <span class="text-xs font-medium tabular-nums tracking-wider text-slate-900"><span class="sr-only">Project </span>05</span>
-                                <span class="h-px w-10 shrink-0 bg-slate-300" aria-hidden="true"></span>
-                                <ul class="flex flex-wrap gap-2" aria-label="Technologies used"><li><div class="flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">IndustrialTech</div></li><li><div class="flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">Enterprise</div></li><li><div class="flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">B2B</div></li></ul>
-                            </div>
-
-                            <h3 class="font-bold leading-snug tracking-tight text-slate-900 text-xl sm:text-[1.375rem]">Industrial Work Order &amp; Operations Management</h3>
-                            <!-- <p class="mt-3 text-sm leading-relaxed text-slate-600 project-description line-clamp-2">Redesigned a legacy enterprise application to unify fragmented workflows into a single scalable platform, with configurable modules supporting multiple facilities, operations, and customer-specific requirements.</p> -->
-                            <p class="mt-3 text-sm leading-relaxed text-slate-600 project-description line-clamp-4">A leading industrial manufacturer with sites across the USA needed consistent work orders and operations tracking at scale.</p>
-
-
-                            <div class="mt-6 flex flex-wrap gap-3 relative z-20">
-                                <p class="flex min-h-12 items-center gap-2 text-sm font-normal leading-snug text-slate-600 sm:min-h-0">
-                                    <i aria-hidden="true" class="fa-solid fa-lock text-xs text-green-700"></i>
-                                    <span>Open for discussion 1:1</span>
-                                </p>
-                                <!-- <a href="hotel-check-in-app.html" class="group inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-900 ring-1 ring-slate-200 transition-all hover:scale-105 hover:bg-[#4ade80] hover:ring-[#4ade80] hover:shadow-lg hover:shadow-green-500/20 active:scale-95 shadow-sm">
-                                    View Project <svg class="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-                                </a>
-                                <a href="#" class="group inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-900 ring-1 ring-slate-200 transition-all hover:scale-105 hover:bg-[#4ade80] hover:ring-[#4ade80] hover:shadow-lg hover:shadow-green-500/20 active:scale-95 shadow-sm">
-                                    Prototype <svg class="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-                                </a> -->
-                            </div>
+                        <div class="project-media mt-auto px-6 pt-8 sm:px-8">
+                            <div><img decoding="async" loading="lazy" src="assets/img/locked-light.png" alt="Locked preview of the industrial work order and operations management system (available on request)" class="block h-auto w-full"></div>
                         </div>
-                    </div>
-
-                    <!-- Project 6 Shopping from Display Ad -->
-                    <div
-                        class="group relative grid gap-4 p-4 sm:grid-cols-8 sm:gap-6 md:gap-12 lg:p-6 mb-16 lg:mb-20 last:mb-0 items-start sm:items-center reveal">
-                        <div
-                            class="absolute inset-0 z-0 rounded-xl bg-white ring-1 ring-slate-200/60 transition motion-reduce:transition-none lg:group-hover:ring-slate-300 lg:group-hover:shadow-sm">
+                    </article>
+                    <article class="project-card group relative flex cursor-pointer focus-within:ring-2 focus-within:ring-green-600 flex-col overflow-hidden rounded-2xl ring-1 ring-slate-200/60 transition hover:shadow-md hover:ring-slate-300 reveal" style="--tint:#ffe4e6">
+                        <div class="px-6 pt-7 sm:px-8 sm:pt-8">
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                            <ul class="flex flex-wrap gap-2" aria-label="Technologies used"><li><div class="flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">Mobile commerce</div></li><li><div class="flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">Shopping</div></li></ul>
                         </div>
-                        <div class="z-10 sm:col-span-4">
-                            <div
-                                class="rounded-lg border-1 border-slate-200/50 overflow-hidden hover:border-slate-300 transition-colors bg-white">
-                                <img decoding="async" src="assets/img/airport-shopping1.png"
-                                    alt="Mobile checkout flow for buying a product seen on an airport display ad"
-                                    class="object-cover w-full h-auto aspect-[4/3] hover:scale-105 transition-transform duration-500">
-                            </div>
+                            <h3 class="mt-5 text-xl font-semibold leading-tight tracking-tight sm:text-2xl text-slate-900"><a href="online-shopping-at-airport.html" aria-label="View project: Airport Shopping" class="after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus:outline-none">Airport Shopping</a></h3>
+                            <p class="mt-2 max-w-md text-sm leading-relaxed text-slate-600 project-description line-clamp-2">A seamless checkout triggered from an airport display ad, taking first-time users from inspiration to purchase in moments.</p>
                         </div>
-                        <div class="z-10 sm:col-span-4">
-                            <div class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-                                <span class="text-xs font-medium tabular-nums tracking-wider text-slate-900"><span class="sr-only">Project </span>06</span>
-                                <span class="h-px w-10 shrink-0 bg-slate-300" aria-hidden="true"></span>
-                                <ul class="flex flex-wrap gap-2" aria-label="Technologies used"><li><div class="flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">Mobile commerce</div></li><li><div class="flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-normal leading-5 text-slate-600">Shopping</div></li></ul>
-                            </div>
-                            <h3 class="font-bold leading-snug tracking-tight text-slate-900 text-xl sm:text-[1.375rem]">Online Shopping from a Display Ad at Airport</h3>
-                            <p class="mt-3 text-sm leading-relaxed text-slate-600 project-description line-clamp-4">A seamless checkout triggered from an airport display ad, taking first-time users from inspiration to purchase in moments.</p>
-                            <div class="mt-6 flex flex-wrap gap-3 relative z-20">
-                                <a href="online-shopping-at-airport.html" aria-label="View project: Online Shopping from a Display Ad at Airport"
-                                    class="group inline-flex h-12 w-[calc((100vw-4.5rem)/2)] items-center justify-center gap-2 rounded-full bg-[#4ade80] px-3 text-[13px] font-semibold text-slate-900 ring-1 ring-[#4ade80] shadow-lg shadow-green-500/20 sm:w-auto sm:bg-white sm:px-6 sm:text-sm sm:text-green-700 sm:ring-slate-200 sm:shadow-sm sm:shadow-black/5 transition-all hover:scale-105 hover:bg-[#4ade80] hover:ring-[#4ade80] hover:text-slate-900 hover:shadow-lg hover:shadow-green-500/20 active:scale-95">
-                                    View Project <svg class="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-                                </a>
-                            </div>
+                        <div class="project-media mt-auto px-6 pt-8 sm:px-8">
+                            <div><img decoding="async" loading="lazy" src="assets/img/airport-shopping1.png" alt="Mobile checkout flow for buying a product seen on an airport display ad" class="block h-auto w-full"></div>
                         </div>
-                    </div>
-
-                    
-
+                    </article>
                 </div>
 
                 <!-- NDA note -->
@@ -879,100 +745,35 @@ body.theme-dark.theme-version #impact dl,body.theme-dark.theme-version #impact d
             </section>
 
             <section id="toolbox" class="mb-16 scroll-mt-28 reveal lg:mb-24 lg:scroll-mt-32" aria-label="Toolbox"><div id="toolbox-details" class="grid gap-x-12 sm:grid-cols-2"><h2 class="hero-title text-[2.75rem] text-slate-900 sm:col-span-2 sm:text-5xl lg:text-[4rem]">Toolbox<span class="text-green-700">.</span></h2>
-                        <div class="mt-5 sm:mt-8 reveal active" style="transition-delay: 0.2s">
-                            <h2 class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-slate-900 mb-4">Craft</h2>
-                            <div class="flex flex-wrap gap-x-2 gap-y-0 pr-8">
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 ring-inset">UI/UX,</span>
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 ring-inset">Product thinking,</span>
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 ring-inset">Rapid prototyping,</span>
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 ring-inset">Usability testing,</span>
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 ring-inset ring-white">Design systems,</span>
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 ring-inset">Human-AI collaboration,</span>
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 ring-inset">Conversational design</span>
-                                
-
-                            </div>
+                        <div class="mt-5 sm:mt-8 reveal active" style="transition-delay: 0.20s">
+                            <h3 class="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-slate-900">UX &amp; Research</h3>
+                            <p class="pr-8 text-[15px] font-normal leading-[1.75] text-slate-700">UX strategy, User research, Usability testing, Journey mapping, Personas, Information architecture, Interaction design, Wireframing, Rapid prototyping, Visual design</p>
                         </div>
 
-                        <div class="mt-8 reveal active" style="transition-delay: 0.3s">
-                            <h2 class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-slate-900 mb-4">Domains</h2>
-                            <div class="flex flex-wrap gap-x-2 gap-y-0 pr-8">
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700">AI &amp; Gen AI,</span>
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700">Enterprise SaaS,</span>
-                                    <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700">B2B,</span>
-                                    <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700">B2C,</span>
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700">CRM,</span>
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700">Hospitality &amp; travel,</span>
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700">E-commerce,</span>
-                                    <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700">FinTech,</span>
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700">IndustrialTech,</span>
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700">EdTech</span>
-                            </div>
+                        <div class="mt-5 sm:mt-8 reveal active" style="transition-delay: 0.25s">
+                            <h3 class="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-slate-900">AI &amp; Systems</h3>
+                            <p class="pr-8 text-[15px] font-normal leading-[1.75] text-slate-700">Generative AI UX, Human-AI collaboration, Conversational design, Responsible AI design, Design systems, Accessibility (WCAG), Product thinking</p>
                         </div>
 
-                        <div class="mt-8 reveal active" style="transition-delay: 0.4s">
-                            <h2 class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-slate-900 mb-4">Tools</h2>
-                            <div class="flex flex-wrap gap-x-2 gap-y-0 pr-8">
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 transition hover:border-slate-400 hover:text-slate-900">Figma,</span>
-                                    <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 transition hover:border-slate-400 hover:text-slate-900">Figma Make,</span>
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 transition hover:border-slate-400 hover:text-slate-900">Adobe
-                                    CC,</span>
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 transition hover:border-slate-400 hover:text-slate-900">Jira,</span>
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 transition hover:border-slate-400 hover:text-slate-900">Miro,</span>
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 transition hover:border-slate-400 hover:text-slate-900">Axure,</span>
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 transition hover:border-slate-400 hover:text-slate-900">ProtoPie,</span>
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 transition hover:border-slate-400 hover:text-slate-900">Claude,</span>
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 transition hover:border-slate-400 hover:text-slate-900">ChatGPT</span>
-                                
-                            </div>
+                        <div class="mt-8 reveal active" style="transition-delay: 0.30s">
+                            <h3 class="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-slate-900">Leadership</h3>
+                            <p class="pr-8 text-[15px] font-normal leading-[1.75] text-slate-700">Workshop facilitation, Mentoring senior designers, Design reviews and feedback, Stakeholder management, Working with overseas clients and teams</p>
                         </div>
 
-                        <div class="mt-8 mb-[76px] md:mb-8 reveal active" style="transition-delay: 0.5s">
-                            <h2 class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-slate-900 mb-4">Build</h2>
-                            <div class="flex flex-wrap gap-x-2 gap-y-0 pr-8">
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 ring-inset ring-slate-500/10">HTML5,</span>
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 ring-inset ring-slate-500/10">CSS3,</span>
-                                <!-- <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 ring-inset ring-slate-500/10">JavaScript,</span> -->
-                                <!-- <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 ring-inset ring-slate-500/10">React,</span> -->
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 ring-inset ring-slate-500/10">Tailwind
-                                    CSS,</span>
-                                <span
-                                    class="inline-flex items-center rounded-md text-[15px] font-normal leading-[1.75] text-slate-700 ring-inset ring-slate-500/10">Git</span>
-                            </div>
+                        <div class="mt-8 reveal active" style="transition-delay: 0.35s">
+                            <h3 class="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-slate-900">Tools</h3>
+                            <p class="pr-8 text-[15px] font-normal leading-[1.75] text-slate-700">Figma, Figma Make, ProtoPie, Axure, Adobe Creative Cloud, Miro, Jira, Claude, ChatGPT</p>
                         </div>
 
-                        
+                        <div class="mt-8 reveal active" style="transition-delay: 0.40s">
+                            <h3 class="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-slate-900">Technical</h3>
+                            <p class="pr-8 text-[15px] font-normal leading-[1.75] text-slate-700">HTML, CSS, Bootstrap, Tailwind CSS, Git</p>
+                        </div>
+
+                        <div class="mt-8 reveal active" style="transition-delay: 0.45s">
+                            <h3 class="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-slate-900">Domains</h3>
+                            <p class="pr-8 text-[15px] font-normal leading-[1.75] text-slate-700">Enterprise SaaS, B2B, B2C, AI / GenAI, FinTech, CRM, Industrial tech, EdTech, Hospitality &amp; travel, E-commerce</p>
+                        </div>
                     </div></section>
 
             <section id="education" class="mb-16 scroll-mt-28 reveal lg:mb-24 lg:scroll-mt-32" aria-label="Education">
@@ -981,12 +782,12 @@ body.theme-dark.theme-version #impact dl,body.theme-dark.theme-version #impact d
                 <ul class="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2">
                     <li class="flex flex-col rounded-xl border border-slate-200 bg-white p-6 sm:row-span-4 sm:grid sm:grid-rows-subgrid sm:gap-0">
                         <p class="mb-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-green-700"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>Undergraduate degree</p>
-                        <h3 class="text-lg font-bold leading-snug tracking-tight text-slate-900">Bachelor of Technology (BTech)</h3>
+                        <h3 class="text-lg font-bold leading-snug tracking-tight text-slate-900">Bachelor of Technology</h3>
                         <p class="mt-2 text-[15px] text-slate-700">Jawaharlal Nehru Technological University Hyderabad (JNTUH)</p>
                         <p class="text-[15px] text-slate-500">Computer Science &amp; Engineering</p>
                     </li>
                     <li class="flex flex-col rounded-xl border border-slate-200 bg-white p-6 sm:row-span-4 sm:grid sm:grid-rows-subgrid sm:gap-0">
-                        <p class="mb-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-green-700"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.6 3.4 6 6-8.5 8.5-6-6z"/><path d="M6.1 11.9 3 21l9.1-3.1"/></svg>Non-degree diploma, the creative side</p>
+                        <p class="mb-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-green-700"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.6 3.4 6 6-8.5 8.5-6-6z"/><path d="M6.1 11.9 3 21l9.1-3.1"/></svg>Non-degree diploma</p>
                         <h3 class="text-lg font-bold leading-snug tracking-tight text-slate-900">Diploma in Painting</h3>
                         <p class="mt-2 text-[15px] text-slate-700">Bangiya Sangeet Parishad</p>
                         <p class="text-[15px] text-slate-500">Painting, Fine Arts</p>
@@ -1100,7 +901,7 @@ body.theme-dark.theme-version #impact dl,body.theme-dark.theme-version #impact d
 <section class="px-5 py-20 sm:px-8 sm:py-28" aria-label="Impact in numbers">
   <div class="mx-auto max-w-6xl">
     <h2 class="text-xs font-bold uppercase tracking-[0.2em]">A decade, in numbers</h2>
-    <div class="mt-8 grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4"><div class="reveal"><p class="font-display text-6xl font-extrabold leading-none sm:text-7xl">10+</p><p class="mt-3 max-w-[14rem] text-sm font-medium leading-snug">Years designing complex, data-heavy products</p></div><div class="reveal"><p class="font-display text-6xl font-extrabold leading-none sm:text-7xl">4</p><p class="mt-3 max-w-[14rem] text-sm font-medium leading-snug">Companies, from a 0-to-1 startup to large enterprise teams</p></div><div class="reveal"><p class="font-display text-6xl font-extrabold leading-none sm:text-7xl">10</p><p class="mt-3 max-w-[14rem] text-sm font-medium leading-snug">Domains, from FinTech and hospitality to AI and industrial tech</p></div><div class="reveal"><p class="font-display text-6xl font-extrabold leading-none sm:text-7xl">5</p><p class="mt-3 max-w-[14rem] text-sm font-medium leading-snug">Regions served: USA, Australia, Europe, UAE and India</p></div></div>
+    <div class="mt-8 grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4"><div class="reveal"><p class="font-display text-6xl font-extrabold leading-none sm:text-7xl">10+<span class="ml-2 text-2xl sm:text-3xl">Years</span></p><p class="mt-3 max-w-[14rem] text-sm font-medium leading-snug">Designing complex, data-heavy products</p></div><div class="reveal"><p class="font-display text-6xl font-extrabold leading-none sm:text-7xl">4<span class="ml-2 text-2xl sm:text-3xl">Companies</span></p><p class="mt-3 max-w-[14rem] text-sm font-medium leading-snug">From a 0-to-1 startup to enterprise teams</p></div><div class="reveal"><p class="font-display text-6xl font-extrabold leading-none sm:text-7xl">10<span class="ml-2 text-2xl sm:text-3xl">Domains</span></p><p class="mt-3 max-w-[14rem] text-sm font-medium leading-snug">Including FinTech, AI and industrial tech</p></div><div class="reveal"><p class="font-display text-6xl font-extrabold leading-none sm:text-7xl">5<span class="ml-2 text-2xl sm:text-3xl">Regions</span></p><p class="mt-3 max-w-[14rem] text-sm font-medium leading-snug">USA, Australia, Europe, UAE and India</p></div></div>
   </div>
 </section>
 
@@ -1112,45 +913,45 @@ body.theme-dark.theme-version #impact dl,body.theme-dark.theme-version #impact d
       <p class="text-sm md:whitespace-nowrap">AI, enterprise and consumer products, from 0-to-1 builds to legacy redesigns.</p>
     </div>
     
-      <article class="proj reveal lg:sticky mb-12 overflow-hidden rounded-[2rem] border-2 border-ink" style="top:calc(8rem + 0.0rem);background:#c6f432;color:#0e0e0e">
+      <article class="proj reveal lg:sticky mb-12 overflow-hidden rounded-[2rem] border-2 border-ink" style="top:calc(8rem + 0.0rem);background:#ff8a5b;color:#0e0e0e">
         <div class="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-2 lg:gap-12">
           <div>
             <p class="font-display text-6xl font-extrabold leading-none opacity-90 sm:text-7xl" aria-hidden="true">01</p>
+            <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tags"><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">Hospitality</li><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">CRM</li><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">SaaS</li></ul>
+            <h3 class="mt-5 font-display text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-[2.6rem]">Hotel Check-in</h3>
+            <p class="mt-4 max-w-md text-base leading-relaxed opacity-90">Streamlining guest check-in and membership enrollment to cut wait times and improve operational efficiency.</p>
+            <a href="hotel-check-in-app.html" class="btn-ink mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-sm font-bold text-cream" aria-label="View project: Hotel Check-in">View Project <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+          </div>
+          <div class="frame" style="--rot:-2deg">
+            <img src="assets/img/hotel1.jpg" alt="Hotel check-in app screens showing the guest check-in and membership enrollment flow" loading="lazy" decoding="async" class="aspect-[4/3] w-full rounded-2xl border-2 border-ink bg-white object-cover shadow-[8px_8px_0_#0e0e0e]">
+          </div>
+        </div>
+      </article>
+      <article class="proj reveal lg:sticky mb-12 overflow-hidden rounded-[2rem] border-2 border-ink" style="top:calc(8rem + 0.9rem);background:#c6f432;color:#0e0e0e">
+        <div class="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-2 lg:gap-12">
+          <div>
+            <p class="font-display text-6xl font-extrabold leading-none opacity-90 sm:text-7xl" aria-hidden="true">02</p>
             <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tags"><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">AI</li><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">Field service</li><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">Conversational</li></ul>
-            <h3 class="mt-5 font-display text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-[2.6rem]">Service Assistant: An AI Tool for Lift-Truck Field Engineers</h3>
+            <h3 class="mt-5 font-display text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-[2.6rem]">Service Assistant</h3>
             <p class="mt-4 max-w-md text-base leading-relaxed opacity-90">An AI tool that gives service engineers cited answers from thousands of pages of manuals in seconds.</p>
-            <a href="service-assistant.html" class="btn-ink mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-sm font-bold text-cream" aria-label="View project: Service Assistant: An AI Tool for Lift-Truck Field Engineers">View Project <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+            <a href="service-assistant.html" class="btn-ink mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-sm font-bold text-cream" aria-label="View project: Service Assistant">View Project <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
           </div>
           <div class="frame" style="--rot:-2deg">
             <img src="assets/img/service-assitant-thumb.png" alt="Screens from the Service Assistant AI tool for field engineers" decoding="async" class="aspect-[4/3] w-full rounded-2xl border-2 border-ink bg-white object-cover shadow-[8px_8px_0_#0e0e0e]">
           </div>
         </div>
       </article>
-      <article class="proj reveal lg:sticky mb-12 overflow-hidden rounded-[2rem] border-2 border-ink" style="top:calc(8rem + 0.9rem);background:#a5b4fc;color:#0e0e0e">
-        <div class="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-2 lg:gap-12">
-          <div>
-            <p class="font-display text-6xl font-extrabold leading-none opacity-90 sm:text-7xl" aria-hidden="true">02</p>
-            <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tags"><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">AI</li><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">EdTech</li><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">Validation</li></ul>
-            <h3 class="mt-5 font-display text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-[2.6rem]">AI-assisted Document Verification</h3>
-            <p class="mt-4 max-w-md text-base leading-relaxed opacity-90">A human-in-the-loop experience: AI handles the repetitive comparison work, while people keep control of the final decision.</p>
-            <a href="ai-assisted-document-verification.html" class="btn-ink mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-sm font-bold text-cream" aria-label="View project: AI-assisted Document Verification">View Project <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-          </div>
-          <div class="frame" style="--rot:2deg">
-            <img src="assets/img/doc-verification.png" alt="Screens from the AI-assisted document verification application, comparing documents side by side" decoding="async" class="aspect-[4/3] w-full rounded-2xl border-2 border-ink bg-white object-cover shadow-[8px_8px_0_#0e0e0e]">
-          </div>
-        </div>
-      </article>
-      <article class="proj reveal lg:sticky mb-12 overflow-hidden rounded-[2rem] border-2 border-ink" style="top:calc(8rem + 1.8rem);background:#ff8a5b;color:#0e0e0e">
+      <article class="proj reveal lg:sticky mb-12 overflow-hidden rounded-[2rem] border-2 border-ink" style="top:calc(8rem + 1.8rem);background:#a5b4fc;color:#0e0e0e">
         <div class="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-2 lg:gap-12">
           <div>
             <p class="font-display text-6xl font-extrabold leading-none opacity-90 sm:text-7xl" aria-hidden="true">03</p>
-            <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tags"><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">Hospitality</li><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">CRM</li><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">SaaS</li></ul>
-            <h3 class="mt-5 font-display text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-[2.6rem]">Hotel Check-in App: New Feature Integration</h3>
-            <p class="mt-4 max-w-md text-base leading-relaxed opacity-90">Streamlining guest check-in and membership enrollment to cut wait times and improve operational efficiency.</p>
-            <a href="hotel-check-in-app.html" class="btn-ink mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-sm font-bold text-cream" aria-label="View project: Hotel Check-in App: New Feature Integration">View Project <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+            <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tags"><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">AI</li><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">EdTech</li><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">Validation</li></ul>
+            <h3 class="mt-5 font-display text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-[2.6rem]">Document Verification</h3>
+            <p class="mt-4 max-w-md text-base leading-relaxed opacity-90">A human-in-the-loop experience: AI handles the repetitive comparison work, while people keep control of the final decision.</p>
+            <a href="ai-assisted-document-verification.html" class="btn-ink mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-sm font-bold text-cream" aria-label="View project: Document Verification">View Project <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
           </div>
-          <div class="frame" style="--rot:-2deg">
-            <img src="assets/img/hotel1.jpg" alt="Hotel check-in app screens showing the guest check-in and membership enrollment flow" loading="lazy" decoding="async" class="aspect-[4/3] w-full rounded-2xl border-2 border-ink bg-white object-cover shadow-[8px_8px_0_#0e0e0e]">
+          <div class="frame" style="--rot:2deg">
+            <img src="assets/img/doc-verification.png" alt="Screens from the AI-assisted document verification application, comparing documents side by side" decoding="async" class="aspect-[4/3] w-full rounded-2xl border-2 border-ink bg-white object-cover shadow-[8px_8px_0_#0e0e0e]">
           </div>
         </div>
       </article>
@@ -1159,9 +960,9 @@ body.theme-dark.theme-version #impact dl,body.theme-dark.theme-version #impact d
           <div>
             <p class="font-display text-6xl font-extrabold leading-none opacity-90 sm:text-7xl" aria-hidden="true">04</p>
             <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tags"><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">CRM</li><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">MS 365</li><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">FinTech</li></ul>
-            <h3 class="mt-5 font-display text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-[2.6rem]">CRM for a Hospitality Management Company</h3>
+            <h3 class="mt-5 font-display text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-[2.6rem]">Hospitality CRM</h3>
             <p class="mt-4 max-w-md text-base leading-relaxed opacity-90">A lightweight CRM layered on Microsoft 365, optimized for small devices so waitstaff can update guest information in real time.</p>
-            <a href="crm-application.html" class="btn-ink mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-sm font-bold text-cream" aria-label="View project: CRM for a Hospitality Management Company">View Project <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+            <a href="crm-application.html" class="btn-ink mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-sm font-bold text-cream" aria-label="View project: Hospitality CRM">View Project <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
           </div>
           <div class="frame" style="--rot:2deg">
             <img src="assets/img/crm-thumb.png" alt="Mobile CRM interface for hospitality staff showing guest information" loading="lazy" decoding="async" class="aspect-[4/3] w-full rounded-2xl border-2 border-ink bg-white object-cover shadow-[8px_8px_0_#0e0e0e]">
@@ -1173,7 +974,7 @@ body.theme-dark.theme-version #impact dl,body.theme-dark.theme-version #impact d
           <div>
             <p class="font-display text-6xl font-extrabold leading-none opacity-90 sm:text-7xl" aria-hidden="true">05</p>
             <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tags"><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">IndustrialTech</li><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">Enterprise</li><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">B2B</li></ul>
-            <h3 class="mt-5 font-display text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-[2.6rem]">Industrial Work Order & Operations Management</h3>
+            <h3 class="mt-5 font-display text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-[2.6rem]">Industrial Work Orders</h3>
             <p class="mt-4 max-w-md text-base leading-relaxed opacity-90">A leading industrial manufacturer with sites across the USA needed consistent work orders and operations tracking at scale.</p>
             <p class="mt-8 inline-flex h-12 items-center gap-2 rounded-full border-2 border-current px-6 text-sm font-bold"><span aria-hidden="true">🔒</span> Open for discussion 1:1</p>
           </div>
@@ -1187,9 +988,9 @@ body.theme-dark.theme-version #impact dl,body.theme-dark.theme-version #impact d
           <div>
             <p class="font-display text-6xl font-extrabold leading-none opacity-90 sm:text-7xl" aria-hidden="true">06</p>
             <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tags"><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">Mobile commerce</li><li class="rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold uppercase tracking-wider">Shopping</li></ul>
-            <h3 class="mt-5 font-display text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-[2.6rem]">Online Shopping from a Display Ad at Airport</h3>
+            <h3 class="mt-5 font-display text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-[2.6rem]">Airport Shopping</h3>
             <p class="mt-4 max-w-md text-base leading-relaxed opacity-90">A seamless checkout triggered from an airport display ad, taking first-time users from inspiration to purchase in moments.</p>
-            <a href="online-shopping-at-airport.html" class="btn-ink mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-sm font-bold text-cream" aria-label="View project: Online Shopping from a Display Ad at Airport">View Project <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+            <a href="online-shopping-at-airport.html" class="btn-ink mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-sm font-bold text-cream" aria-label="View project: Airport Shopping">View Project <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
           </div>
           <div class="frame" style="--rot:2deg">
             <img src="assets/img/airport-shopping1.png" alt="Mobile checkout flow for buying a product seen on an airport display ad" loading="lazy" decoding="async" class="aspect-[4/3] w-full rounded-2xl border-2 border-ink bg-white object-cover shadow-[8px_8px_0_#0e0e0e]">
@@ -1244,7 +1045,7 @@ body.theme-dark.theme-version #impact dl,body.theme-dark.theme-version #impact d
 <section class="dark-sec bg-ink px-5 py-24 text-cream sm:px-8" aria-label="Toolbox">
   <div class="mx-auto max-w-6xl">
     <h2 class="font-display text-4xl font-extrabold sm:text-6xl">Toolbox<span class="text-lime">.</span></h2>
-    <div class="mt-12 grid gap-10 md:grid-cols-2"><div><h3 class="text-xs font-bold uppercase tracking-[0.2em] text-lime">Craft</h3><ul class="mt-4 flex flex-wrap gap-2"><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">UI/UX</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Product thinking</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Rapid prototyping</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Usability testing</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Design systems</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Human-AI collaboration</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Conversational design</li></ul></div><div><h3 class="text-xs font-bold uppercase tracking-[0.2em] text-lime">Domains</h3><ul class="mt-4 flex flex-wrap gap-2"><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">AI & Gen AI</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Enterprise SaaS</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">B2B</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">B2C</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">CRM</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Hospitality & travel</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">E-commerce</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">FinTech</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">IndustrialTech</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">EdTech</li></ul></div><div><h3 class="text-xs font-bold uppercase tracking-[0.2em] text-lime">Tools</h3><ul class="mt-4 flex flex-wrap gap-2"><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Figma</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Figma Make</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Adobe CC</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Jira</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Miro</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Axure</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">ProtoPie</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Claude</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">ChatGPT</li></ul></div><div><h3 class="text-xs font-bold uppercase tracking-[0.2em] text-lime">Build</h3><ul class="mt-4 flex flex-wrap gap-2"><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">HTML5</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">CSS3</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Tailwind CSS</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Git</li></ul></div></div>
+    <div class="mt-12 grid gap-10 md:grid-cols-2"><div><h3 class="text-xs font-bold uppercase tracking-[0.2em] text-lime">UX &amp; Research</h3><ul class="mt-4 flex flex-wrap gap-2"><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">UX strategy</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">User research</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Usability testing</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Journey mapping</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Personas</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Information architecture</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Interaction design</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Wireframing</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Rapid prototyping</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Visual design</li></ul></div><div><h3 class="text-xs font-bold uppercase tracking-[0.2em] text-lime">AI &amp; Systems</h3><ul class="mt-4 flex flex-wrap gap-2"><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Generative AI UX</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Human-AI collaboration</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Conversational design</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Responsible AI design</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Design systems</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Accessibility (WCAG)</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Product thinking</li></ul></div><div><h3 class="text-xs font-bold uppercase tracking-[0.2em] text-lime">Leadership</h3><ul class="mt-4 flex flex-wrap gap-2"><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Workshop facilitation</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Mentoring senior designers</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Design reviews and feedback</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Stakeholder management</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Working with overseas clients and teams</li></ul></div><div><h3 class="text-xs font-bold uppercase tracking-[0.2em] text-lime">Tools</h3><ul class="mt-4 flex flex-wrap gap-2"><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Figma</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Figma Make</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">ProtoPie</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Axure</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Adobe Creative Cloud</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Miro</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Jira</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Claude</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">ChatGPT</li></ul></div><div><h3 class="text-xs font-bold uppercase tracking-[0.2em] text-lime">Technical</h3><ul class="mt-4 flex flex-wrap gap-2"><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">HTML</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">CSS</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Bootstrap</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Tailwind CSS</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Git</li></ul></div><div><h3 class="text-xs font-bold uppercase tracking-[0.2em] text-lime">Domains</h3><ul class="mt-4 flex flex-wrap gap-2"><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Enterprise SaaS</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">B2B</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">B2C</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">AI / GenAI</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">FinTech</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">CRM</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Industrial tech</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">EdTech</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">Hospitality &amp; travel</li><li class="chip rounded-full border border-cream/30 px-4 py-2 text-sm">E-commerce</li></ul></div></div>
   </div>
 </section>
 
@@ -1253,7 +1054,7 @@ body.theme-dark.theme-version #impact dl,body.theme-dark.theme-version #impact d
   <div class="reveal mx-auto max-w-6xl">
     <h2 class="font-display text-4xl font-extrabold sm:text-6xl">Education<span class="text-[#6fa800]">.</span></h2>
     <p class="mt-4 text-lg font-medium">An engineering background, with a soft spot for fine art.</p>
-    <ul class="mt-10 grid gap-6 md:grid-cols-2"><li class="rounded-[1.75rem] border-2 border-ink bg-white p-6 shadow-[6px_6px_0_#0e0e0e] sm:p-8 md:row-span-4 md:grid md:grid-rows-subgrid md:gap-0"><p class="mb-5 inline-flex w-fit items-center gap-1.5 rounded-full border-2 border-ink bg-lime px-3 py-1 text-[11px] font-bold uppercase tracking-widest"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>Undergraduate degree</p><h3 class="font-display text-2xl font-extrabold leading-tight sm:text-3xl">Bachelor of Technology (BTech)</h3><p class="mt-3 text-base font-semibold">Jawaharlal Nehru Technological University Hyderabad (JNTUH)</p><p class="text-base text-ink/70">Computer Science &amp; Engineering</p></li><li class="rounded-[1.75rem] border-2 border-ink bg-white p-6 shadow-[6px_6px_0_#0e0e0e] sm:p-8 md:row-span-4 md:grid md:grid-rows-subgrid md:gap-0"><p class="mb-5 inline-flex w-fit items-center gap-1.5 rounded-full border-2 border-ink bg-cream px-3 py-1 text-[11px] font-bold uppercase tracking-widest"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.6 3.4 6 6-8.5 8.5-6-6z"/><path d="M6.1 11.9 3 21l9.1-3.1"/></svg>Non-degree diploma, the creative side</p><h3 class="font-display text-2xl font-extrabold leading-tight sm:text-3xl">Diploma in Painting</h3><p class="mt-3 text-base font-semibold">Bangiya Sangeet Parishad</p><p class="text-base text-ink/70">Painting, Fine Arts</p></li></ul>
+    <ul class="mt-10 grid gap-6 md:grid-cols-2"><li class="rounded-[1.75rem] border-2 border-ink bg-white p-6 shadow-[6px_6px_0_#0e0e0e] sm:p-8 md:row-span-4 md:grid md:grid-rows-subgrid md:gap-0"><p class="mb-5 inline-flex w-fit items-center gap-1.5 rounded-full border-2 border-ink bg-lime px-3 py-1 text-[11px] font-bold uppercase tracking-widest"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>Undergraduate degree</p><h3 class="font-display text-2xl font-extrabold leading-tight sm:text-3xl">Bachelor of Technology</h3><p class="mt-3 text-base font-semibold">Jawaharlal Nehru Technological University Hyderabad (JNTUH)</p><p class="text-base text-ink/70">Computer Science &amp; Engineering</p></li><li class="rounded-[1.75rem] border-2 border-ink bg-white p-6 shadow-[6px_6px_0_#0e0e0e] sm:p-8 md:row-span-4 md:grid md:grid-rows-subgrid md:gap-0"><p class="mb-5 inline-flex w-fit items-center gap-1.5 rounded-full border-2 border-ink bg-cream px-3 py-1 text-[11px] font-bold uppercase tracking-widest"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.6 3.4 6 6-8.5 8.5-6-6z"/><path d="M6.1 11.9 3 21l9.1-3.1"/></svg>Non-degree diploma</p><h3 class="font-display text-2xl font-extrabold leading-tight sm:text-3xl">Diploma in Painting</h3><p class="mt-3 text-base font-semibold">Bangiya Sangeet Parishad</p><p class="text-base text-ink/70">Painting, Fine Arts</p></li></ul>
   </div>
 </section>
 
@@ -1299,8 +1100,7 @@ body.theme-dark.theme-version #impact dl,body.theme-dark.theme-version #impact d
 
 
         /* ===== Hero (About) first fold ===== */
-        .hero-title,
-        .hero-intro {
+        .hero-title {
             font-family: 'Inter Tight', 'Inter', sans-serif;
         }
 
@@ -1311,7 +1111,7 @@ body.theme-dark.theme-version #impact dl,body.theme-dark.theme-version #impact d
         }
 
         .hero-intro {
-            letter-spacing: -0.02em;
+            letter-spacing: 0;
         }
 
         /* Big name in the hero */
@@ -1322,13 +1122,13 @@ body.theme-dark.theme-version #impact dl,body.theme-dark.theme-version #impact d
             line-height: 0.88;
             font-size: clamp(3.75rem, 15vw, 5.5rem);
         }
-        @media (min-width: 640px)  { .hero-name { font-size: 7rem; } }
-        @media (min-width: 1024px) { .hero-name { font-size: 8.5rem; } }
-        @media (min-width: 1280px) { .hero-name { font-size: 10rem; } }
+        @media (min-width: 640px)  { .hero-name { font-size: 6rem; } }
+        @media (min-width: 1024px) { .hero-name { font-size: 6.5rem; } }
+        
 
         /* Marker-style highlight under "10 years of experience" */
         .hero-mark {
-            font-weight: 600;
+            font-weight: inherit;
             background-image: linear-gradient(transparent 58%, rgba(74, 222, 128, 0.30) 58%);
             -webkit-box-decoration-break: clone;
             box-decoration-break: clone;
